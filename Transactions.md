@@ -1,0 +1,77 @@
+# Transactions
+
+## Adding a Transaction
+
+Go to **Accounts**, select an account, and click **+ Transaction**. Fields:
+
+| Field | Description |
+|-------|-------------|
+| **Date** | Transaction date |
+| **Payee** | Who you paid or received from. Autocompletes from previous payees. |
+| **Description** | Optional additional note |
+| **Amount** | Positive = money in, negative = money out |
+| **Category** | The budget category this transaction affects |
+
+Saving the transaction updates the account balance and the budget category's spent total immediately.
+
+## Transaction Types
+
+| Type | Description |
+|------|-------------|
+| `transaction` | A normal income or expense |
+| `transfer` | A movement of money between two accounts |
+| `cover` | An overspend cover — moves money from savings to zero out a category |
+| `starting_balance` | Created automatically when you set an account's starting balance |
+
+Transfers and starting balance transactions do **not** affect budget categories.
+
+## Split Transactions
+
+A single transaction can be split across multiple budget categories. For example, a supermarket purchase of $150 might include $100 groceries and $50 household items.
+
+To add splits:
+1. Open the transaction form
+2. Click **+ Split**
+3. Add a category and amount for each split line
+4. The split amounts should sum to the total transaction amount
+
+Each split line can have its own category and an optional note. The parent transaction's category field is left blank when splits are used.
+
+## Transfers
+
+A transfer moves money between two accounts without affecting the budget. When you create a transfer:
+
+- A debit is created on the source account
+- A matching credit is created on the destination account
+- Both are linked as a transfer pair
+- Neither affects any budget category
+
+Transfers are shown in grey in the transaction list.
+
+## Editing & Deleting
+
+Click any transaction row to open the edit form. Changes take effect immediately and update the account balance and budget totals.
+
+Deleting a transaction reverses its effect on the account balance and any budget category it was assigned to.
+
+## Bulk Edit
+
+Select multiple transactions using the checkboxes, then use the **Bulk Edit** toolbar to:
+
+- **Reassign category** — apply a single category to all selected transactions
+- **Delete** — remove all selected transactions at once
+
+## Filtering & Search
+
+The transaction list supports filtering by:
+
+- **Date range**
+- **Account**
+- **Category**
+- **Search** — matches payee and description fields
+
+Transactions are paginated (100 per page). Use the pagination controls to navigate.
+
+## Uncategorised Transactions
+
+A badge in the navigation shows the count of transactions that have no category assigned. Click it to filter to uncategorised transactions and assign them.

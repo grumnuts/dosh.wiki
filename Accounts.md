@@ -1,0 +1,52 @@
+# Accounts
+
+## Account Types
+
+| Type | Description |
+|------|-------------|
+| **Transactional** | Everyday spending accounts (checking, debit). Transactions here flow through budget categories. |
+| **Savings** | Emergency funds, savings goals. Can have a target balance shown in the Goals report. |
+| **Debt** | Credit cards, loans. Negative balances are normal here. |
+
+## Account Balance
+
+An account's balance is calculated as:
+
+```
+Balance = Starting Balance + Sum of all transactions
+```
+
+The starting balance is set when the account is created and recorded as a `starting_balance` transaction. It does not affect any budget category.
+
+## Creating an Account
+
+From the **Accounts** page, click **New Account**:
+
+- **Name** — e.g. "Everyday", "Credit Card"
+- **Type** — Transactional, Savings, or Debt
+- **Starting Balance** — The current real-world balance of the account
+- **Notes** — Optional description or account number
+- **Goal Amount** — For savings accounts: the target balance to display on the Goals report
+
+## Reordering Accounts
+
+Drag the handle on any account row to reorder accounts. Order is saved immediately.
+
+## Reconciliation
+
+Reconciliation lets you correct your Dosh balance when it drifts from your bank's actual balance — for example, if a transaction was missed or entered incorrectly.
+
+1. Open the account
+2. Click **Reconcile**
+3. Enter the actual balance from your bank statement
+4. Dosh calculates the difference and creates an adjustment transaction to bring the balance in line
+
+The adjustment transaction is categorised as uncategorised by default. Assign it to a category if appropriate (e.g. a bank fee).
+
+## Savings Goals
+
+For savings accounts, you can set a **goal amount** — the target balance you're working toward. This appears on the [Goals report](Reports#goals) as a projected line alongside your actual balance history.
+
+## Archiving Accounts
+
+Accounts can be archived (soft-deleted) to hide them from the main view. All transactions are retained. Archived accounts are excluded from balance totals on reports.
