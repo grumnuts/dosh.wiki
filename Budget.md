@@ -18,11 +18,11 @@ Each category has its own period, independent of the weekly budget view:
 
 | Period | Resets |
 |--------|--------|
-| Weekly | Every Sunday |
+| Weekly | Every Sunday (or Monday, depending on your week start setting) |
 | Fortnightly | Every two weeks |
 | Monthly | 1st of each month |
-| Quarterly | Every three months |
-| Annually | Once per year |
+| Quarterly | Every three months (Jan, Apr, Jul, Oct) |
+| Annually | 1st of January |
 
 The budget view always shows the current week, but each category's **Spent** and **Balance** reflect its own period — not just the current week.
 
@@ -34,6 +34,7 @@ For example, a monthly "Groceries" category set to $600 shows cumulative spendin
 |--------|-------------|
 | **Category** | The category name, with its period shown as a badge |
 | **Budgeted** | The amount set for this category's period |
+| **Weekly** | Weekly equivalent amount (see below) |
 | **Spent** | Transactions assigned to this category within the current period |
 | **Balance** | `Budgeted - Spent + Covers` |
 
@@ -47,9 +48,9 @@ Categories are organised into groups (e.g. "Living Expenses", "Savings Goals", "
 
 ## Covers
 
-When a category goes overspent (balance < 0), you can cover it from another category using a **cover transfer**. Click the red balance to open the Cover modal.
+When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal.
 
-A cover moves money from a savings or surplus category to zero out the overspend. The cover is tagged to the specific week so that historical budget views remain accurate.
+A cover moves money from a savings account to zero out the overspend. The cover is tagged to the specific week so that historical budget views remain accurate.
 
 A category can be covered multiple times — each cover zeroes the current overspend at the time.
 
@@ -70,19 +71,37 @@ Click a category name to open its edit modal:
 - **Amount** — dollars budgeted per period
 - **Period** — weekly / fortnightly / monthly / quarterly / annually
 - **Notes** — optional memo shown in the modal
+- **Catch up** — see below
 - **Archive** — hides the category from the budget view (transactions are retained)
 
 ## Reordering
 
 On desktop, drag the handle on the left of any group or category row to reorder it. Order is saved to the server immediately.
 
-## Weekly Equivalent (Footer)
+## Weekly Equivalent
 
-The budget footer shows totals. For non-weekly categories, a **weekly equivalent** is calculated for comparison purposes only — it does not affect balance calculations:
+Each category shows a **Weekly** column. For non-weekly categories, this is a proportional estimate of the weekly cost — used for planning purposes only. It has no effect on balance or overspend calculations.
 
 | Period | Weekly Equivalent |
 |--------|-----------------|
-| Fortnightly | Amount ÷ 2 |
-| Monthly | Amount × 12 ÷ 52 |
-| Quarterly | Amount × 4 ÷ 52 |
-| Annually | Amount ÷ 52 |
+| Weekly | Budgeted amount |
+| Fortnightly | ⌈Budgeted ÷ 2⌉ |
+| Monthly | ⌈Budgeted × 12 ÷ 52⌉ |
+| Quarterly | ⌈Budgeted × 4 ÷ 52⌉ |
+| Annually | ⌈Budgeted ÷ 52⌉ |
+
+Fractional cents are always rounded up.
+
+### Catch-up
+
+Each category has an optional **Catch up** toggle. When enabled, the weekly equivalent is recalculated dynamically from the most recent budget change to the end of the current period:
+
+```
+Weekly equivalent = ⌈Budgeted amount ÷ weeks remaining from last budget change⌉
+```
+
+**Example:** It's week 3 of a monthly period and you increase a category's budget from $200 to $300. With catch-up off, the weekly equivalent stays at the standard $300 × 12 ÷ 52 = ~$69. With catch-up on, it divides $300 across the remaining 2 weeks of the month, giving $150/week — reflecting how much you actually need to set aside each remaining week.
+
+Catch-up only affects the **Weekly** column. It has no effect on the **Balance** or **Spent** columns, which always use the full budgeted amount over the category's own period.
+
+> **Tip:** Catch-up is most useful for long-period categories (monthly, quarterly, annual) when you adjust the budget partway through a period and want the weekly planning figure to stay accurate.

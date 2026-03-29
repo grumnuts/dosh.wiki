@@ -23,7 +23,21 @@ All users have the same level of access — Dosh does not have role-based permis
 
 ### Passwords
 
-There is currently no self-service password reset. If a user forgets their password, an admin can create a new user account. Password change functionality may be added in a future release.
+Passwords can be changed from the Settings page by any user.
+
+If a user is **locked out** and cannot log in, use the CLI reset script to reset their password directly against the database:
+
+**Development:**
+```bash
+cd backend && npm run reset-password -- <username> <newpassword>
+```
+
+**Docker (production):**
+```bash
+docker exec -it dosh node /app/backend/dist/scripts/resetPassword.js <username> <newpassword>
+```
+
+The script invalidates all existing sessions for the user, forcing a fresh login.
 
 ## Audit Log
 

@@ -61,6 +61,8 @@ Select multiple transactions using the checkboxes, then use the **Bulk Edit** to
 - **Reassign category** — apply a single category to all selected transactions
 - **Delete** — remove all selected transactions at once
 
+> **Note:** Cover transactions cannot be bulk deleted. If your selection includes covers, the delete will be blocked. Delete cover transactions individually — this ensures both legs of the cover are removed and the category balance is correctly restored.
+
 ## Filtering & Search
 
 The transaction list supports filtering by:

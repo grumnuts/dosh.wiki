@@ -28,6 +28,12 @@ From the **Accounts** page, click **New Account**:
 - **Notes** — Optional description or account number
 - **Goal Amount** — For savings accounts: the target balance to display on the Goals report
 
+## Filtering Transactions by Account
+
+Click any account row to filter the transaction list to that account. The selected account is highlighted and only its transactions are shown. Click the account row again (or clear the filter) to return to the full list.
+
+To **edit** an account, click the pencil icon that appears on the right of the row on hover. Clicking the row itself only filters — it no longer opens the edit form.
+
 ## Reordering Accounts
 
 Drag the handle on any account row to reorder accounts. Order is saved immediately.

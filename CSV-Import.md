@@ -26,11 +26,14 @@ Supported date formats:
 
 ## Duplicate Detection
 
-Before confirming, Dosh checks each row against existing transactions. A transaction is flagged as a likely duplicate if it matches on **date** and **amount**.
+Before confirming, Dosh checks each row against existing transactions in the account. Matching uses the following strategy:
 
-Flagged duplicates are shown with a warning. You can:
-- **Deselect** — skip importing this row
-- **Import anyway** — force import if the duplicate flag is a false positive (e.g. two legitimate same-amount purchases on the same day)
+- **When a payee is present:** matches on date + amount + payee (case-insensitive). Two legitimate same-day same-amount transactions with different payees are not incorrectly flagged.
+- **When no payee is present:** falls back to matching on date + amount only.
+
+Flagged duplicates are pre-deselected in the preview. You can:
+- **Leave deselected** — skip importing this row
+- **Re-select** — force import if the duplicate flag is a false positive
 
 ## Rules Applied Automatically
 
