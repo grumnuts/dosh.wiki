@@ -14,7 +14,7 @@
 | [CSV Import](CSV-Import) | Column mapping, duplicate detection, rules on import |
 | [Rules Engine](Rules-Engine) | Conditions, actions, AND/OR logic, running rules |
 | [Reports](Reports) | Cashflow, Spending, Overspend, Payees, Goals, Net Worth |
-| [Settings](Settings) | User management, week start day |
+| [Settings](Settings) | User management, system settings (week start day, dynamic calculations), audit log |
 | [API Reference](API-Reference) | All REST API endpoints |
 | [Contributing](Contributing) | Dev setup, code standards, git workflow |
 

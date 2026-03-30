@@ -11,8 +11,13 @@ Go to **Accounts**, select an account, and click **+ Transaction**. Fields:
 | **Description** | Optional additional note |
 | **Amount** | Positive = money in, negative = money out |
 | **Category** | The budget category this transaction affects |
+| **Ignore Rules** | When enabled, automatic rules are not applied to this transaction on save |
 
 Saving the transaction updates the account balance and the budget category's spent total immediately.
+
+### Ignore Rules
+
+Each transaction has an **Ignore Rules** toggle. When turned on, the rules engine skips that transaction entirely — no automatic field updates (category, payee, description, etc.) will be applied when saving. This is useful for one-off transactions where you want full manual control and don't want a matching rule to override your input.
 
 ## Transaction Types
 
@@ -59,6 +64,7 @@ Deleting a transaction reverses its effect on the account balance and any budget
 Select multiple transactions using the checkboxes, then use the **Bulk Edit** toolbar to:
 
 - **Reassign category** — apply a single category to all selected transactions
+- **Toggle Ignore Rules** — enable or disable the Ignore Rules flag on all selected transactions at once
 - **Delete** — remove all selected transactions at once
 
 > **Note:** Cover transactions cannot be bulk deleted. If your selection includes covers, the delete will be blocked. Delete cover transactions individually — this ensures both legs of the cover are removed and the category balance is correctly restored.

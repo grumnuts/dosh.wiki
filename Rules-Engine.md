@@ -2,9 +2,11 @@
 
 The Rules Engine automatically sets transaction fields based on conditions you define. Rules run when:
 
-- A transaction is created manually
-- Transactions are imported via CSV
+- A transaction is created manually (unless the transaction has **Ignore Rules** enabled)
+- Transactions are imported via CSV (unless the transaction has **Ignore Rules** enabled)
 - You manually trigger a rule (or all rules) from the Rules page
+
+> **Note:** If a transaction has the **Ignore Rules** toggle enabled, the rules engine skips it entirely — even if conditions match. This can be set per-transaction from the transaction form, or applied to multiple transactions at once via [Bulk Edit](Transactions#bulk-edit).
 
 ## Structure
 
@@ -40,6 +42,8 @@ Conditions are case-insensitive for text fields.
 | Date | Override the date |
 
 The most common action is setting the **Category** — this is what makes rules useful for auto-categorisation during import.
+
+Rule actions **always override** existing field values. If a transaction already has a category set, a matching rule will still replace it. To prevent a rule from applying to a specific transaction, use the [Ignore Rules](Transactions#ignore-rules) toggle on that transaction.
 
 ## Condition Logic
 

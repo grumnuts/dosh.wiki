@@ -46,6 +46,10 @@ Categories are organised into groups (e.g. "Living Expenses", "Savings Goals", "
 - Reordered by dragging on desktop
 - Marked as **Income** groups — income categories are shown separately and factor into the unallocated income footer calculation
 
+### Debt Payments
+
+The **Debt Payments** section is a special group created and managed automatically. When you create a Debt account, a matching category appears here. These categories cannot be renamed or deleted from the Budget page — they are controlled by their corresponding account. See [Debt Budget Categories](Accounts#debt-budget-categories) for details.
+
 ## Covers
 
 When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal.

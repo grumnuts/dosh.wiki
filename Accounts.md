@@ -6,7 +6,7 @@
 |------|-------------|
 | **Transactional** | Everyday spending accounts (checking, debit). Transactions here flow through budget categories. |
 | **Savings** | Emergency funds, savings goals. Can have a target balance shown in the Goals report. |
-| **Debt** | Credit cards, loans. Negative balances are normal here. |
+| **Debt** | Credit cards, loans. Negative balances are normal here. A budget category is automatically created when the account is created — see [Debt Budget Categories](#debt-budget-categories) below. |
 
 ## Account Balance
 
@@ -55,6 +55,16 @@ The adjustment transaction is categorised as uncategorised by default. Assign it
 For savings accounts, you can set a **goal amount** — the target balance you're working toward. This appears on the [Goals report](Reports#goals) as a projected line alongside your actual balance history.
 
 You can also set a **goal target date** (month and year). When set, the Goals report compares the projected trend against that date and shows **On track** or **Off track** accordingly.
+
+## Debt Budget Categories
+
+When you create a **Debt** account, Dosh automatically creates a matching budget category in a **Debt Payments** section of the Budget page. This category is used to track how much you plan to pay toward that debt each period.
+
+- Transactions categorised to a debt payment category reduce the account's tracked balance in the budget.
+- The category supports the same settings as any other category: **budgeted amount**, **period** (weekly / fortnightly / monthly / quarterly / annually), **weekly equivalent**, and **catch-up**.
+- The category **cannot be renamed or deleted** from the Budget page — its name is controlled by the account name. To rename it, rename the account. To remove it, archive or delete the account.
+
+This makes it easy to plan debt repayments alongside your other budget categories, without manually creating a separate category for each debt.
 
 ## Archiving Accounts
 
