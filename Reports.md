@@ -48,9 +48,19 @@ Each payee shows total inflow or outflow for the year. Use the search box to fin
 
 ## Goals
 
-Shows your savings account balances over time as a line chart. For accounts with a **goal amount** set, a target line is also drawn so you can see your projected progress toward each goal.
+Shows savings goals and debt payoff progress. Accounts are grouped into two sections:
 
-This report covers all accounts with type `Savings`.
+**Savings** — all savings accounts with a goal amount set. Each card shows:
+- Balance history as a solid line and a projected trend as a dashed line
+- A progress bar toward the goal amount
+- **On track** / **Off track** status if a goal target date is set, or a projected completion month if no target date is set
+
+**Debts** — all active debt accounts. Each card shows:
+- Balance history and a projected payoff trend
+- A progress bar showing how much of the debt has been paid off
+- Projected paid-off date based on recent monthly payment trends
+
+The projection uses the average monthly change over the last 3 months and extends up to 20 years.
 
 ## Net Worth
 

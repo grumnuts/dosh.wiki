@@ -27,6 +27,7 @@ From the **Accounts** page, click **New Account**:
 - **Starting Balance** — The current real-world balance of the account
 - **Notes** — Optional description or account number
 - **Goal Amount** — For savings accounts: the target balance to display on the Goals report
+- **Goal Target Date** — Optional month and year by which you want to reach the goal
 
 ## Filtering Transactions by Account
 
@@ -52,6 +53,8 @@ The adjustment transaction is categorised as uncategorised by default. Assign it
 ## Savings Goals
 
 For savings accounts, you can set a **goal amount** — the target balance you're working toward. This appears on the [Goals report](Reports#goals) as a projected line alongside your actual balance history.
+
+You can also set a **goal target date** (month and year). When set, the Goals report compares the projected trend against that date and shows **On track** or **Off track** accordingly.
 
 ## Archiving Accounts
 

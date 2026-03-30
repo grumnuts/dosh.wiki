@@ -68,11 +68,12 @@ Select multiple transactions using the checkboxes, then use the **Bulk Edit** to
 The transaction list supports filtering by:
 
 - **Date range**
-- **Account**
-- **Category**
+- **Account** — searchable dropdown; shows all accounts with transactions
+- **Category** — searchable dropdown
+- **Payee** — searchable dropdown; sourced from all transactions (including CSV imports)
 - **Search** — matches payee and description fields
 
-Transactions are paginated (100 per page). Use the pagination controls to navigate.
+Each filter has a clear button (×) to reset it individually. Transactions are paginated (100 per page). Use the pagination controls to navigate.
 
 ## Uncategorised Transactions
 
