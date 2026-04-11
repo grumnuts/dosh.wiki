@@ -81,6 +81,8 @@ The transaction list supports filtering by:
 
 Each filter has a clear button (×) to reset it individually. Transactions are paginated (100 per page). Use the pagination controls to navigate.
 
+On **mobile**, the filter icon opens a modal with all filter fields. On **desktop**, filters appear inline below the transactions header. Tapping an account row on mobile instantly filters the transaction list to that account without opening the filter modal.
+
 ## Uncategorised Transactions
 
 A badge in the navigation shows the count of transactions that have no category assigned. Click it to filter to uncategorised transactions and assign them.

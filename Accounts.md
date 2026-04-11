@@ -33,11 +33,11 @@ From the **Accounts** page, click **New Account**:
 
 Click any account row to filter the transaction list to that account. The selected account is highlighted and only its transactions are shown. Click the account row again (or clear the filter) to return to the full list.
 
-To **edit** an account, click the pencil icon that appears on the right of the row on hover. Clicking the row itself only filters — it no longer opens the edit form.
+To **edit** an account on desktop, click the pencil icon that appears on the right of the row on hover. On **mobile**, long-press an account row (hold for 1 second) to open the account editor.
 
 ## Reordering Accounts
 
-Drag the handle on any account row to reorder accounts. Order is saved immediately.
+On desktop, drag the handle on any account row to reorder accounts. Order is saved immediately.
 
 ## Reconciliation
 
@@ -66,6 +66,14 @@ When you create a **Debt** account, Dosh automatically creates a matching budget
 
 This makes it easy to plan debt repayments alongside your other budget categories, without manually creating a separate category for each debt.
 
-## Archiving Accounts
+## Closing Accounts
 
-Accounts can be archived (soft-deleted) to hide them from the main view. All transactions are retained. Archived accounts are excluded from balance totals on reports.
+Accounts can be closed to hide them from the main view. When closing an account, you are prompted to transfer any remaining balance to another account. All transactions are retained and the account's historical data remains accessible.
+
+Closed accounts are hidden by default. Use the **Show closed** button at the top of the Accounts page to reveal them.
+
+## Mobile
+
+On mobile, the Accounts page uses a **floating action button (FAB)** in the bottom-right corner. Tap it to expand a speed dial with options to add a transaction, import transactions, add an account, or reconcile an account.
+
+The account list hides edit and reconcile buttons on mobile — use long-press to edit and the FAB to reconcile.

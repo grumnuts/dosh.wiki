@@ -44,7 +44,10 @@ Categories are organised into groups (e.g. "Living Expenses", "Savings Goals", "
 
 - Created, renamed, and deleted
 - Reordered by dragging on desktop
+- Collapsed and expanded by clicking the group row
 - Marked as **Income** groups — income categories are shown separately and factor into the unallocated income footer calculation
+
+To **edit** a group on desktop, use the edit button that appears on the right of the group row on hover. On **mobile**, long-press the group row (hold for 1 second) to open the group editor.
 
 ### Debt Payments
 
@@ -109,3 +112,12 @@ Weekly equivalent = ⌈Budgeted amount ÷ weeks remaining from last budget chang
 Catch-up only affects the **Weekly** column. It has no effect on the **Balance** or **Spent** columns, which always use the full budgeted amount over the category's own period.
 
 > **Tip:** Catch-up is most useful for long-period categories (monthly, quarterly, annual) when you adjust the budget partway through a period and want the weekly planning figure to stay accurate.
+
+## Mobile
+
+On mobile, the Budget page is optimised for smaller screens:
+
+- A **floating action button (FAB)** in the bottom-right corner expands to reveal speed dial options for adding a group or category
+- **Week navigation** is anchored in a fixed bar above the bottom nav — tap the week label (e.g. "Week 15") to jump back to the current week; the current week is highlighted in green
+- The **Spent** column (expense groups) and **Outstanding** column (debt groups) are hidden to maximise space for category names
+- **Long-press** a group row (hold for 1 second) to open the group editor; a quick tap collapses or expands the group
