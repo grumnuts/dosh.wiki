@@ -66,6 +66,10 @@ Shows savings goals and debt payoff progress. Accounts are grouped into two sect
 
 The projection uses the average monthly change over the last 3 months and extends up to 20 years.
 
+## Account Balances
+
+Shows each account's balance over time as a line chart. Click any row in the table below the chart to isolate that account — the chart zooms to fit only that account's range, making it easy to see changes in smaller accounts that would otherwise be flattened by larger ones (like a superannuation account). Click the row again or tap **Show all** to return to the full view.
+
 ## Net Worth
 
 Plots the combined balance of all accounts at the end of each month throughout the year. A negative net worth indicates total liabilities exceed total assets.
