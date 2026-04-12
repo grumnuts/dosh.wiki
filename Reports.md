@@ -25,21 +25,13 @@ Use this to spot categories where spending is trending up or identify months wit
 
 ## Overspend
 
-Shows only the categories and periods where your spending **exceeded** your budget. For each overspent entry, you can see:
+Shows a summary of every category where your spending **exceeded** your budget at any point during the year. Each category appears as a single row with annual totals:
 
-- Budgeted amount
-- Actual spent amount
-- Amount overspent
+- **Annual Budget** — the category's budget amount × number of periods in a year
+- **Spent** — total amount spent across all periods in the year (credits and refunds are netted against spending)
+- **Over** — total accumulated overspend across all periods
 
-The period shown depends on the category's own budget period:
-
-- **Weekly** categories — each overspent week is shown individually (e.g. "Apr 7"), labelled by the week start date
-- **Fortnightly** categories — each overspent fortnight is shown individually
-- **Monthly** categories — each overspent calendar month is shown
-- **Quarterly** categories — each overspent quarter (Q1–Q4) is shown
-- **Annual** categories — the full year is compared against the annual budget
-
-Credit and refund transactions are netted against spending — a $30 refund reduces the amount shown as spent in that period.
+Overspend is calculated per period (week, fortnight, month, etc.) and summed — so a category that overspent in two separate months shows the combined overspend from both periods.
 
 Useful for reviewing where your budget needs adjusting.
 
