@@ -25,17 +25,29 @@ Use this to spot categories where spending is trending up or identify months wit
 
 ## Overspend
 
-Shows only the categories and months where your spending **exceeded** your budget. For each overspent cell, you can see:
+Shows only the categories and periods where your spending **exceeded** your budget. For each overspent entry, you can see:
 
 - Budgeted amount
 - Actual spent amount
 - Amount overspent
+
+The period shown depends on the category's own budget period:
+
+- **Weekly** categories — each overspent week is shown individually (e.g. "Apr 7"), labelled by the week start date
+- **Fortnightly** categories — each overspent fortnight is shown individually
+- **Monthly** categories — each overspent calendar month is shown
+- **Quarterly** categories — each overspent quarter (Q1–Q4) is shown
+- **Annual** categories — the full year is compared against the annual budget
+
+Credit and refund transactions are netted against spending — a $30 refund reduces the amount shown as spent in that period.
 
 Useful for reviewing where your budget needs adjusting.
 
 ## In vs Out
 
 A simple monthly breakdown of total income versus total expenses. Displayed as a bar chart and a table. Helps you see at a glance which months you ran a surplus and which you ran a deficit.
+
+Transfers between accounts, cover transactions, sweep transactions, starting balances, and reconciliation adjustments are all excluded — only real income and expenses are counted.
 
 ## Payees
 

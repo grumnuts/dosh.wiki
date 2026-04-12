@@ -55,15 +55,26 @@ The **Debt Payments** section is a special group created and managed automatical
 
 ## Covers
 
-When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal.
+When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal. On mobile, long-press the category row or tap the **Cover** button in the category editor.
 
 A cover moves money from a savings account to zero out the overspend. The cover is tagged to the specific week so that historical budget views remain accurate.
 
 A category can be covered multiple times — each cover zeroes the current overspend at the time.
 
+## Sweep to Savings
+
+When a category has a positive balance (unspent budget), you can sweep the surplus to a savings account. On desktop, hover over a category row and click the **Sweep** button. On mobile, tap the category row to open the editor and tap **Sweep**.
+
+The sweep modal lets you:
+- Enter the amount to sweep (defaults to the full available balance)
+- Choose which spending account to transfer from
+- Choose which savings account to receive the funds
+
+The sweep reduces the category balance by the swept amount, and both transactions appear in the transaction list for matching when you import your next CSV.
+
 **Balance formula:**
 ```
-Balance = Budgeted - Spent + Covers
+Balance = Budgeted - Spent + Covers - Sweeps
 ```
 
 ## Budget History
