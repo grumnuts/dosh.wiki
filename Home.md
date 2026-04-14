@@ -13,7 +13,7 @@
 | [Accounts](Accounts) | Account types, starting balances, reconciliation |
 | [CSV Import](CSV-Import) | Column mapping, duplicate detection, rules on import |
 | [Rules Engine](Rules-Engine) | Conditions, actions, AND/OR logic, running rules |
-| [Reports](Reports) | Cashflow, Spending, Overspend, Payees, Goals, Net Worth |
+| [Reports](Reports) | Cashflow, Spending, Overspend, Income by Category, Payees, Goals, Net Worth, Investment Portfolio |
 | [Settings](Settings) | User management, system settings (week start day, dynamic calculations), audit log |
 | [API Reference](API-Reference) | All REST API endpoints |
 | [Contributing](Contributing) | Dev setup, code standards, git workflow |

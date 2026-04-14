@@ -2,18 +2,13 @@
 
 The Reports section provides an annual view of your finances. Select a year using the dropdown at the top.
 
-## Cashflow
+Reports are split across two tabs: **Cashflow** and **Portfolio**.
 
-An overview of your financial position for the year, combining several views:
+---
 
-- **Income vs Expenses** — Stacked bar chart showing monthly income and expenses side by side
-- **Net** — Monthly surplus or deficit (income minus expenses)
-- **Account Balances** — Your account balances at the end of each month
-- **Net Worth** — Total net worth (all account balances combined) over the year
+## Cashflow Tab
 
-This is the starting point for understanding the overall shape of your finances.
-
-## Spending
+### Spending by Category
 
 A breakdown of spending by category across all months of the year, shown as a table:
 
@@ -23,7 +18,7 @@ A breakdown of spending by category across all months of the year, shown as a ta
 
 Use this to spot categories where spending is trending up or identify months with unusually high costs.
 
-## Overspend
+### Overspend
 
 Shows a summary of every category where your spending **exceeded** your budget at any point during the year. Each category appears as a single row with annual totals:
 
@@ -35,13 +30,21 @@ Overspend is calculated per period (week, fortnight, month, etc.) and summed —
 
 Useful for reviewing where your budget needs adjusting.
 
-## In vs Out
+### Income by Category
+
+A stacked bar chart showing monthly income broken down by income group, followed by a full category breakdown table. On desktop the table shows all 12 months at once; on mobile, use the month selector to view one month at a time.
+
+Helps you understand the composition of your income — useful if you have multiple income sources or variable freelance/side income.
+
+### In vs Out
 
 A simple monthly breakdown of total income versus total expenses. Displayed as a bar chart and a table. Helps you see at a glance which months you ran a surplus and which you ran a deficit.
 
 Transfers between accounts, cover transactions, sweep transactions, starting balances, and reconciliation adjustments are all excluded — only real income and expenses are counted.
 
-## Payees
+Use the account list on the left to filter In vs Out to a specific account. "All accounts" is selected by default.
+
+### Payees
 
 Lists every payee you've transacted with during the year, grouped into:
 
@@ -50,7 +53,19 @@ Lists every payee you've transacted with during the year, grouped into:
 
 Each payee shows total inflow or outflow for the year. Use the search box to find a specific payee. A bar chart shows the top payees by volume.
 
-## Goals
+---
+
+## Portfolio Tab
+
+### Net Worth
+
+Plots the combined balance of all accounts at the end of each month throughout the year. A negative net worth indicates total liabilities exceed total assets. The line turns red when net worth is negative or trending down month-over-month.
+
+### Account Balances
+
+Shows each account's balance over time as a line chart. Click any row in the table below the chart to isolate that account — the chart zooms to fit only that account's range, making it easy to see changes in smaller accounts that would otherwise be flattened by larger ones (like a superannuation account). Click the row again or tap **Show all** to return to the full view.
+
+### Goals
 
 Shows savings goals and debt payoff progress. Accounts are grouped into two sections:
 
@@ -66,10 +81,32 @@ Shows savings goals and debt payoff progress. Accounts are grouped into two sect
 
 The projection uses the average monthly change over the last 3 months and extends up to 20 years.
 
-## Account Balances
+### Investments
 
-Shows each account's balance over time as a line chart. Click any row in the table below the chart to isolate that account — the chart zooms to fit only that account's range, making it easy to see changes in smaller accounts that would otherwise be flattened by larger ones (like a superannuation account). Click the row again or tap **Show all** to return to the full view.
+Shows the current state of your investment portfolio across all accounts, and how its value has changed over time. Only visible when investment holdings exist.
 
-## Net Worth
+**Holdings table** — one row per ticker:
 
-Plots the combined balance of all accounts at the end of each month throughout the year. A negative net worth indicates total liabilities exceed total assets.
+| Column | Description |
+|--------|-------------|
+| **Ticker** | The ticker symbol and instrument name |
+| **Units** | Total quantity held across all accounts |
+| **Price** | Last fetched market price |
+| **Market Value** | Units × Price |
+| **Cost Basis** | Total amount paid to acquire the current holdings |
+| **Gain / Loss** | Market Value − Cost Basis, shown as a dollar amount and percentage |
+
+Prices are fetched from Yahoo Finance. Use the **Refresh Prices** button to fetch the latest prices; the timestamp of the last update is shown alongside it.
+
+**Portfolio value chart** — a line chart showing the market value of each ticker over time, based on monthly price snapshots. Each ticker has its own line, allowing you to see the relative contribution and growth of individual holdings.
+
+#### Setting up investment tracking
+
+1. Open a budget category and enable **Investment category**
+2. Enter the **Ticker** for the instrument (e.g. `VAS.AX`, `AAPL`)
+3. When recording a transaction against that category, fill in the **Quantity** field:
+   - Positive quantity = buy / accumulate
+   - Negative quantity = sell / dispose
+4. The transaction amount is the fiat cost (negative for a purchase, positive for a sale)
+
+Holdings are recalculated from transactions each time an investment transaction is saved. Prices are fetched automatically when a new ticker is first seen, and can be refreshed manually at any time.

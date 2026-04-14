@@ -53,6 +53,15 @@ To **edit** a group on desktop, use the edit button that appears on the right of
 
 The **Debt Payments** section is a special group created and managed automatically. When you create a Debt account, a matching category appears here. These categories cannot be renamed or deleted from the Budget page — they are controlled by their corresponding account. See [Debt Budget Categories](Accounts#debt-budget-categories) for details.
 
+### Savings & Investments
+
+The **Savings & Investments** section appears at the bottom of the budget page. It consolidates savings accounts and investment categories into a single view:
+
+- **Savings accounts** — each savings account appears as a row showing its current balance and any budgeted contribution for the period
+- **Investment categories** — categories marked as investments (with a ticker) appear here, showing budgeted contribution, amount spent (i.e. invested), and remaining balance
+
+This section is read-only; to edit a category, click its name to open the category editor.
+
 ## Covers
 
 When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal. On mobile, long-press the category row or tap the **Cover** button in the category editor.
@@ -90,6 +99,8 @@ Click a category name to open its edit modal:
 - **Period** — weekly / fortnightly / monthly / quarterly / annually
 - **Notes** — optional memo shown in the modal
 - **Catch up** — see below
+- **Investment category** — marks this category as an investment; enables the ticker field and quantity field on transactions
+- **Ticker** — the ticker symbol for the investment instrument (e.g. `VAS.AX`, `AAPL`). When set, all transactions in this category automatically use this ticker — no need to enter it per transaction
 - **Archive** — hides the category from the budget view (transactions are retained)
 
 ## Reordering
@@ -130,5 +141,6 @@ On mobile, the Budget page is optimised for smaller screens:
 
 - A **floating action button (FAB)** in the bottom-right corner expands to reveal speed dial options for adding a group or category
 - **Week navigation** is anchored in a fixed bar above the bottom nav — tap the week label (e.g. "Week 15") to jump back to the current week; the current week is highlighted in green
+- **Swipe left or right** on the budget page to navigate between weeks
 - The **Spent** column (expense groups) and **Outstanding** column (debt groups) are hidden to maximise space for category names
 - **Long-press** a group row (hold for 1 second) to open the group editor; a quick tap collapses or expands the group
