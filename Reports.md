@@ -38,9 +38,11 @@ Helps you understand the composition of your income — useful if you have multi
 
 ### In vs Out
 
-A simple monthly breakdown of total income versus total expenses. Displayed as a bar chart and a table. Helps you see at a glance which months you ran a surplus and which you ran a deficit.
+A monthly breakdown of all money flowing in and out of your accounts. Displayed as a bar chart and a table. Helps you see at a glance which months you ran a surplus and which you ran a deficit.
 
-Transfers between accounts, cover transactions, sweep transactions, starting balances, and reconciliation adjustments are all excluded — only real income and expenses are counted.
+**In** is the sum of all positive transactions (income, transfer inflows, cover inflows, sweeps received). **Out** is the sum of all negative transactions (expenses, transfer outflows, cover outflows, sweeps sent). Starting balance and reconciliation adjustments are excluded as they are accounting artefacts, not real cash flows.
+
+At the all-accounts level, transfers cancel out (every outflow has a matching inflow), so the Net is unaffected. On a per-account view, transfers are visible as real money moving through that account.
 
 Use the account list on the left to filter In vs Out to a specific account. "All accounts" is selected by default.
 
