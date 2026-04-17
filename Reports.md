@@ -59,6 +59,18 @@ Each payee shows total inflow or outflow for the year. Use the search box to fin
 
 ## Portfolio Tab
 
+### Portfolio Breakdown
+
+Shows each asset as a percentage of total assets. Investment portfolio accounts are expanded into individual tickers.
+
+Assets are sorted by value (largest first). Percentages are distributed using the largest-remainder method so they always sum to exactly 100%.
+
+**Excluding assets** — hover a row to reveal an **Exclude** button. Clicking it removes that asset from the breakdown and recalculates percentages across the remaining assets. Exclusions are stored locally and persist across sessions.
+
+To review or restore excluded assets, click the **N excluded assets — show** link at the bottom of the table. Each excluded row shows a **Re-add** button to restore it. Click **Hide excluded** to collapse the list again.
+
+---
+
 ### Net Worth
 
 Plots the combined balance of all accounts at the end of each month throughout the year. A negative net worth indicates total liabilities exceed total assets. The line turns red when net worth is negative or trending down month-over-month.
