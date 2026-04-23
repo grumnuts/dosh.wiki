@@ -44,7 +44,7 @@ Categories are organised into groups (e.g. "Living Expenses", "Savings Goals", "
 
 - Created, renamed, and deleted
 - Reordered by dragging on desktop
-- Collapsed and expanded by clicking the group row
+- Collapsed and expanded by clicking the group row — a chevron to the left of the group name indicates the current state
 - Marked as **Income** groups — income categories are shown separately and factor into the unallocated income footer calculation
 
 To **edit** a group on desktop, use the edit button that appears on the right of the group row on hover. On **mobile**, long-press the group row (hold for 1 second) to open the group editor.
@@ -58,17 +58,17 @@ The **Debt Payments** section is a special group created and managed automatical
 The **Savings & Investments** section appears at the bottom of the budget page. It consolidates savings accounts and investment categories into a single view:
 
 - **Savings accounts** — each savings account appears as a row showing its current balance and any budgeted contribution for the period
-- **Investment categories** — categories marked as investments (with a ticker) appear here, showing budgeted contribution, amount spent (i.e. invested), and remaining balance
+- **Investment categories** — categories in an investment group (with a ticker) appear here, showing budgeted contribution, amount spent (i.e. invested), and remaining balance
 
 This section is read-only; to edit a category, click its name to open the category editor.
 
 ## Covers
 
-When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal. On mobile, long-press the category row or tap the **Cover** button in the category editor.
+When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal. On mobile, tap the **Cover** button in the category editor.
 
 A cover moves money from a savings account to zero out the overspend. The cover is tagged to the specific week so that historical budget views remain accurate.
 
-A category can be covered multiple times — each cover zeroes the current overspend at the time.
+The cover modal lets you enter a **partial amount** — useful when covering from multiple sources or accounts across separate transactions. A category can be covered multiple times; each cover reduces the current overspend by the chosen amount.
 
 ## Sweep to Savings
 
@@ -86,6 +86,14 @@ The sweep reduces the category balance by the swept amount, and both transaction
 Balance = Budgeted - Spent + Covers - Sweeps
 ```
 
+## Roll Forward
+
+When a category has a positive balance at the end of a period, you can carry that balance into the next period using **Roll Forward**. On desktop, hover over a category row and click the **Roll Forward** button. On mobile, tap the category row to open the editor and tap **Roll Forward**.
+
+The roll forward modal lets you enter a partial amount — you don't have to roll the entire balance. The rolled amount appears as a credit in the next period, effectively giving that category a head start.
+
+To undo a roll forward, click the **Undo Roll** button (desktop) or tap **Undo Roll** in the category editor (mobile). You'll be asked to confirm before the roll is reversed.
+
 ## Budget History
 
 When you change a category's budgeted amount, the change takes effect from the current week. Historical weeks retain the amount that was set at the time — so past views are always accurate.
@@ -97,10 +105,10 @@ Click a category name to open its edit modal:
 - **Name**
 - **Amount** — dollars budgeted per period
 - **Period** — weekly / fortnightly / monthly / quarterly / annually
+- **Group** — the group this category belongs to; can be changed to move the category to a different group
 - **Notes** — optional memo shown in the modal
 - **Catch up** — see below
-- **Investment category** — marks this category as an investment; enables the ticker field and quantity field on transactions
-- **Ticker** — the ticker symbol for the investment instrument (e.g. `VAS.AX`, `AAPL`). When set, all transactions in this category automatically use this ticker — no need to enter it per transaction
+- **Ticker** — for investment categories: the ticker symbol for the instrument (e.g. `VAS.AX`, `AAPL`); all transactions in this category automatically use this ticker
 - **Archive** — hides the category from the budget view (transactions are retained)
 
 ## Reordering
@@ -133,6 +141,8 @@ Weekly equivalent = ⌈Budgeted amount ÷ weeks remaining from last budget chang
 
 Catch-up only affects the **Weekly** column. It has no effect on the **Balance** or **Spent** columns, which always use the full budgeted amount over the category's own period.
 
+The catch-up toggle resets automatically when a new period starts — it only applies to the period in which it was enabled.
+
 > **Tip:** Catch-up is most useful for long-period categories (monthly, quarterly, annual) when you adjust the budget partway through a period and want the weekly planning figure to stay accurate.
 
 ## Mobile
@@ -144,3 +154,4 @@ On mobile, the Budget page is optimised for smaller screens:
 - **Swipe left or right** on the budget page to navigate between weeks
 - The **Spent** column (expense groups) and **Outstanding** column (debt groups) are hidden to maximise space for category names
 - **Long-press** a group row (hold for 1 second) to open the group editor; a quick tap collapses or expands the group
+- Category actions (Cover, Sweep, Roll Forward, Undo Roll) are accessible via the category editor — tap a category row to open it

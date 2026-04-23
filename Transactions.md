@@ -73,16 +73,18 @@ Select multiple transactions using the checkboxes, then use the **Bulk Edit** to
 
 The transaction list supports filtering by:
 
-- **Date range**
-- **Account** — searchable dropdown; shows all accounts with transactions
+- **Date range** — with quick presets for This Week, Last Week, This Month, Last Month
+- **Account** — searchable dropdown; shows all open accounts
 - **Category** — searchable dropdown
-- **Payee** — searchable dropdown; sourced from all transactions (including CSV imports)
-- **Search** — matches payee and description fields
+- **Payee** — searchable dropdown; sourced from all transactions; includes a **No payee** option to show only transactions with no payee set
+- **Search** — matches payee, description, account name, and category name; also matches amounts (e.g. searching "42.50" finds transactions of that value)
+- **Has receipts** — filters to transactions with at least one receipt attachment
+- **Possible duplicates** — filters to transactions that share the same date, amount, account, and payee as at least one other transaction in the same account; useful for catching accidental double-entries after CSV imports; transfer transactions are excluded from this filter
 
 Each filter has a clear button (×) to reset it individually. Transactions are paginated (100 per page). Use the pagination controls to navigate.
 
-On **mobile**, the filter icon opens a modal with all filter fields. On **desktop**, filters appear inline below the transactions header. Tapping an account row on mobile instantly filters the transaction list to that account without opening the filter modal.
+On **mobile**, the filter icon opens a modal with all filter fields. On **desktop**, filters appear inline below the transactions header. Tapping an account row on mobile instantly filters the transaction list to that account without opening the filter modal. Closing the desktop filter panel clears all active filters.
 
 ## Uncategorised Transactions
 
-A badge in the navigation shows the count of transactions that have no category assigned. Click it to filter to uncategorised transactions and assign them.
+A badge in the transactions header shows the count of transactions that have no category assigned. Click it to filter to uncategorised transactions and assign them.
