@@ -31,12 +31,29 @@ Clears the session cookie.
 ## Users
 
 ### `GET /api/users`
-Returns all users.
+Returns all users, including their role.
 
 ### `POST /api/users`
 Creates a new user.
 
-**Body:** `{ username, password }`
+**Body:** `{ username, password, role? }` — `role` is `"admin"` (default) or `"readonly"`.
+
+### `PUT /api/users/:id/password`
+Resets a user's password. All existing sessions for that user are invalidated.
+
+**Body:** `{ password }`
+
+### `PUT /api/users/:id/role`
+Changes a user's role. Sessions for the target user are invalidated if the role is downgraded to `readonly`. Returns 400 if demoting or deleting the last remaining admin.
+
+**Body:** `{ role }` — `"admin"` or `"readonly"`.
+
+### `DELETE /api/users/:id`
+Deletes a user. You cannot delete your own account or the last remaining admin.
+
+### Read-only users
+
+Users with role `readonly` are enforced server-side: any non-GET request (other than `POST /api/auth/logout`) returns 403, as does any GET outside the allowlisted endpoints `/api/auth/me`, `/api/budget`, `/api/transactions`, `/api/accounts`, `/api/payees`, and `/api/reports`.
 
 ---
 

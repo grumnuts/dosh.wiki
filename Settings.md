@@ -21,13 +21,20 @@ When enabled, budget calculations (such as weekly equivalents and catch-up) upda
 
 ## User Management
 
-All users can see the user list. Creating additional users is done from the Settings page.
+All admin users can see the user list. Creating and managing additional users is done from the Settings page.
 
 ### Adding a User
 
-Click **New User**, enter a username and password. The new user can log in immediately.
+Click **New User**, enter a username and password, and pick a role. The new user can log in immediately.
 
-All users have the same level of access — Dosh does not have role-based permissions. Every user can view and modify all accounts, transactions, budgets, and settings.
+### Roles
+
+Dosh supports two roles:
+
+- **Admin** — full access to all features. The first user created during setup is always an admin.
+- **Read-only** — can log in and view only the Budget, Ledger, and Reports pages. Read-only users cannot create, edit, delete, or import anything anywhere in the app, and have no access to Rules, Settings, Users, the Audit log, receipts, or CSV import. This is useful for sharing your finances with an accountant, a partner, or an AI assistant without granting edit access.
+
+Admins can promote a read-only user to admin, or demote an admin to read-only, from the Settings → Users list. Demoting a user immediately invalidates their active sessions, forcing them to re-authenticate with reduced access. Dosh prevents demoting or deleting the last remaining admin.
 
 ### Passwords
 
