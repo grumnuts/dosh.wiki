@@ -283,21 +283,21 @@ Returns paginated audit log entries.
 
 ---
 
-## AI
+## Read-only API
 
-These endpoints are authenticated via a static Bearer token instead of a session cookie. Generate the token from **Settings → AI API** (admin only).
+These endpoints use a static Bearer token instead of a session cookie and provide read-only access to accounts, budget data, and transactions. Generate the token from **Settings → Read-only API** (admin only).
 
 ```
 Authorization: Bearer <your-token>
 ```
 
-A missing or invalid token returns `401 Unauthorized`.
+A missing or invalid token returns `401 Unauthorized`. The token cannot be used on any other endpoint — all other routes require a session cookie.
 
 Money amounts are **integer cents** throughout.
 
 ### `GET /api/ai/snapshot`
 
-Returns a consolidated financial snapshot in a single call. Designed for AI analysis — one request gives an LLM everything it needs to understand the current state of your finances.
+Returns accounts, the full budget for a given week, and the last 90 days of transactions in a single response.
 
 **Query params:**
 - `week` *(optional)* — `YYYY-MM-DD` week start date. Defaults to the current week.
@@ -337,7 +337,7 @@ Returns a consolidated financial snapshot in a single call. Designed for AI anal
 
 - `accounts` — all active, open accounts with current balances
 - `budget` — full budget week in the same shape as `GET /api/budget/week/:weekStart`
-- `transactions` — last 90 days of non-transfer transactions
+- `transactions` — last 90 days, excluding transfers and starting-balance entries
 
 ### `GET /api/ai/transactions`
 
@@ -361,4 +361,4 @@ Filterable, paginated transaction history.
 }
 ```
 
-Transfers and starting-balance entries are excluded from both AI endpoints.
+Transfers and starting-balance entries are excluded.
