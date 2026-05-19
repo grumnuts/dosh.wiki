@@ -54,6 +54,28 @@ docker exec -it dosh node /app/backend/dist/scripts/resetPassword.js <username> 
 
 The script invalidates all existing sessions for the user, forcing a fresh login.
 
+## AI API
+
+The **AI API** section (visible to admins only) lets you generate a static Bearer token for read-only external access to your budget data. This is designed for AI tools, financial analysis scripts, or any automation that needs to read your budget without logging in.
+
+### Generating a Token
+
+Click **Generate Token**. A 64-character hex token is created locally and saved immediately. It is shown masked by default — click **Reveal** to see the full value, and **Copy** to copy it to your clipboard.
+
+Click **Regenerate Token** at any time to invalidate the old token and issue a new one.
+
+### Using the Token
+
+Pass the token as a `Bearer` header on requests to the AI endpoints:
+
+```
+Authorization: Bearer <your-token>
+```
+
+See [API Reference → AI](API-Reference#ai) for the available endpoints and response shapes.
+
+> The token grants read-only access to accounts, budget data, and transactions. It cannot be used to create, edit, or delete anything.
+
 ## Audit Log
 
 All actions in Dosh are recorded in an audit log. To view the audit trail, go to **Audit** in the sidebar. The log shows:

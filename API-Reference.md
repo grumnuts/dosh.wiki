@@ -280,3 +280,85 @@ Returns all payee names for autocomplete.
 Returns paginated audit log entries.
 
 **Query params:** `page`, `limit`
+
+---
+
+## AI
+
+These endpoints are authenticated via a static Bearer token instead of a session cookie. Generate the token from **Settings → AI API** (admin only).
+
+```
+Authorization: Bearer <your-token>
+```
+
+A missing or invalid token returns `401 Unauthorized`.
+
+Money amounts are **integer cents** throughout.
+
+### `GET /api/ai/snapshot`
+
+Returns a consolidated financial snapshot in a single call. Designed for AI analysis — one request gives an LLM everything it needs to understand the current state of your finances.
+
+**Query params:**
+- `week` *(optional)* — `YYYY-MM-DD` week start date. Defaults to the current week.
+
+**Response:**
+```json
+{
+  "generatedAt": "2026-05-19T10:00:00.000Z",
+  "weekStart": "2026-05-18",
+  "accounts": [
+    {
+      "id": 1,
+      "name": "Everyday",
+      "type": "transactional",
+      "currentBalanceCents": 234500,
+      "notes": null,
+      "goalAmountCents": null,
+      "goalTargetDate": null
+    }
+  ],
+  "budget": { ... },
+  "transactions": [
+    {
+      "id": 42,
+      "date": "2026-05-17",
+      "account": "Everyday",
+      "payee": "Woolworths",
+      "description": null,
+      "amountCents": -8500,
+      "group": "Living",
+      "category": "Groceries",
+      "type": "transaction"
+    }
+  ]
+}
+```
+
+- `accounts` — all active, open accounts with current balances
+- `budget` — full budget week in the same shape as `GET /api/budget/week/:weekStart`
+- `transactions` — last 90 days of non-transfer transactions
+
+### `GET /api/ai/transactions`
+
+Filterable, paginated transaction history.
+
+**Query params:**
+- `startDate` — `YYYY-MM-DD`
+- `endDate` — `YYYY-MM-DD`
+- `accountId` — filter to a specific account
+- `categoryId` — filter to a specific category
+- `limit` — max records to return (default `500`, max `1000`)
+- `offset` — pagination offset (default `0`)
+
+**Response:**
+```json
+{
+  "total": 312,
+  "limit": 500,
+  "offset": 0,
+  "transactions": [ ... ]
+}
+```
+
+Transfers and starting-balance entries are excluded from both AI endpoints.
