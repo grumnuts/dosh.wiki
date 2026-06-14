@@ -53,6 +53,8 @@ To **edit** a group on desktop, use the edit button that appears on the right of
 
 The **Debt Payments** section is a special group created and managed automatically. When you create a Debt account, a matching category appears here. These categories cannot be renamed or deleted from the Budget page — they are controlled by their corresponding account. See [Debt Budget Categories](Accounts#debt-budget-categories) for details.
 
+When a debt account is closed, its matching Debt Payments category is hidden from the Budget page. Reopening the debt account restores the category.
+
 ### Savings & Investments
 
 The **Savings & Investments** section appears at the bottom of the budget page. It consolidates savings accounts and investment categories into a single view:

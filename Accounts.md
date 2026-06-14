@@ -63,12 +63,15 @@ When you create a **Debt** account, Dosh automatically creates a matching budget
 - Transactions categorised to a debt payment category reduce the account's tracked balance in the budget.
 - The category supports the same settings as any other category: **budgeted amount**, **period** (weekly / fortnightly / monthly / quarterly / annually), **weekly equivalent**, and **catch-up**.
 - The category **cannot be renamed or deleted** from the Budget page — its name is controlled by the account name. To rename it, rename the account. To remove it, archive or delete the account.
+- Closing a debt account hides its linked debt budget category. Reopening the debt account restores the category.
 
 This makes it easy to plan debt repayments alongside your other budget categories, without manually creating a separate category for each debt.
 
 ## Closing Accounts
 
 Accounts can be closed to hide them from the main view. When closing an account, you are prompted to transfer any remaining balance to another account. All transactions are retained and the account's historical data remains accessible.
+
+Closed accounts are also hidden from Portfolio status/progress reports such as Net Worth, Account Balances, and Goals. Historical transaction-based Cashflow reports still include their transactions.
 
 Closed accounts are hidden by default. Use the **Show closed** button at the top of the Accounts page to reveal them.
 

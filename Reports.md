@@ -15,6 +15,7 @@ A breakdown of spending by category across all months of the year, shown as a ta
 - Rows = budget categories
 - Columns = months (Jan–Dec)
 - Each cell = total spent in that category for that month
+- **Avg/wk** = the category's year total divided by the current week number for the current year; completed past years use 52 weeks
 
 Use this to spot categories where spending is trending up or identify months with unusually high costs.
 
@@ -79,6 +80,8 @@ Plots the combined balance of all accounts at the end of each month throughout t
 
 Shows each account's balance over time as a line chart. Click any row in the table below the chart to isolate that account — the chart zooms to fit only that account's range, making it easy to see changes in smaller accounts that would otherwise be flattened by larger ones (like a superannuation account). Click the row again or tap **Show all** to return to the full view.
 
+Closed accounts are hidden from Account Balances. Their historical transactions still appear in Cashflow reports, but closed accounts are removed from status/progress views.
+
 ### Goals
 
 Shows savings goals and debt payoff progress. Accounts are grouped into two sections:
@@ -92,6 +95,8 @@ Shows savings goals and debt payoff progress. Accounts are grouped into two sect
 - Balance history and a projected payoff trend
 - A progress bar showing how much of the debt has been paid off
 - Projected paid-off date based on recent monthly payment trends
+
+Closed debt accounts are hidden from Goals once they are paid off and closed.
 
 The projection uses the average monthly change over the last 3 months and extends up to 20 years.
 
