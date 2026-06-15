@@ -117,7 +117,7 @@ Shows the current state of your investment portfolio across all accounts, and ho
 
 Prices are fetched from Yahoo Finance. Use the **Refresh Prices** button to fetch the latest prices; the timestamp of the last update is shown alongside it.
 
-**Portfolio value chart** — a line chart showing the market value of each ticker over time, based on monthly price snapshots. Each ticker has its own line, allowing you to see the relative contribution and growth of individual holdings.
+**Portfolio value chart** — a line chart showing the market value of each ticker over time, based on monthly price snapshots. Each ticker has its own line, allowing you to see the relative contribution and growth of individual holdings. The Y-axis uses full dollar labels for smaller ranges and compact `$k` / `$M` labels only for larger values.
 
 #### Setting up investment tracking
 

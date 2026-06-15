@@ -15,6 +15,23 @@ This affects:
 
 > Changing the week start day takes effect immediately. Historical budget views will reflect the new week boundaries retroactively.
 
+### Date Format
+
+Choose how dates are displayed throughout the UI. This affects Ledger, Budget, Reports, Audit, Settings, and CSV import preview dates.
+
+Available formats:
+
+- `DD/MM/YY`
+- `DD/MM/YYYY`
+- `MM/DD/YY`
+- `MM/DD/YYYY`
+- `YY/MM/DD`
+- `YYYY/MM/DD`
+- `YY/DD/MM`
+- `YYYY/DD/MM`
+
+For month-only labels, Dosh removes the day while keeping the selected order. For example, `DD/MM/YYYY` becomes `MM/YYYY`, while `YYYY/DD/MM` becomes `YYYY/MM`.
+
 ### Dynamic Calculations
 
 When enabled, budget calculations (such as weekly equivalents and catch-up) update dynamically based on the current date rather than the start of the week. This keeps planning figures accurate throughout the week rather than only recalculating at week boundaries.
