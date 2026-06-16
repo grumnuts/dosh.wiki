@@ -112,7 +112,7 @@ Shows the current state of your investment portfolio across all accounts, and ho
 | **Units** | Total quantity held across all accounts |
 | **Price** | Last fetched market price |
 | **Market Value** | Units × Price |
-| **Cost Basis** | Total amount paid to acquire the current holdings |
+| **Cost Basis** | Trade value plus buy fees for the current holdings, reduced proportionally after sells |
 | **Gain / Loss** | Market Value − Cost Basis, shown as a dollar amount and percentage |
 
 Prices are fetched from Yahoo Finance. Use the **Refresh Prices** button to fetch the latest prices; the timestamp of the last update is shown alongside it.
@@ -121,11 +121,9 @@ Prices are fetched from Yahoo Finance. Use the **Refresh Prices** button to fetc
 
 #### Setting up investment tracking
 
-1. Open a budget category and enable **Investment category**
+1. Add or open a category in an investment group
 2. Enter the **Ticker** for the instrument (e.g. `VAS.AX`, `AAPL`)
-3. When recording a transaction against that category, fill in the **Quantity** field:
-   - Positive quantity = buy / accumulate
-   - Negative quantity = sell / dispose
-4. The transaction amount is the fiat cost (negative for a purchase, positive for a sale)
+3. When recording a transaction against that category, fill in **Quantity**, **Trade value**, and **Fee**
+4. The transaction amount is the actual account cash movement, including fees
 
 Holdings are recalculated from transactions each time an investment transaction is saved. Prices are fetched automatically when a new ticker is first seen, and can be refreshed manually at any time.

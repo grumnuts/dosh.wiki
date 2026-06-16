@@ -15,6 +15,21 @@ Go to **Accounts**, select an account, and click **+ Transaction**. Fields:
 
 Saving the transaction updates the account balance and the budget category's spent total immediately.
 
+### Investment Transactions
+
+When a transaction uses an investment category, extra fields appear:
+
+| Field | Description |
+|-------|-------------|
+| **Ticker** | The traded instrument. If the budget category has a ticker, Dosh fills this automatically. |
+| **Quantity** | Units bought or sold. Buys increase holdings; sells reduce holdings. |
+| **Trade value** | The value of the shares/units before fees. If left blank, Dosh infers it from the cash amount and fee. |
+| **Fee** | Brokerage or transaction fee paid for the trade. |
+
+The transaction **Amount** remains the actual cash movement in the account. For example, a $1,000 buy with a $5 brokerage fee should usually be entered as a $1,005 outflow, with trade value `$1,000` and fee `$5`.
+
+Fees are included in investment cost basis and total gain/loss. Sells reduce the remaining holding's cost basis proportionally using average cost.
+
 ### Ignore Rules
 
 Each transaction has an **Ignore Rules** toggle. When turned on, the rules engine skips that transaction entirely — no automatic field updates (category, payee, description, etc.) will be applied when saving. This is useful for one-off transactions where you want full manual control and don't want a matching rule to override your input.
