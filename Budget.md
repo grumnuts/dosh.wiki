@@ -70,7 +70,7 @@ When a category goes overspent (balance < 0), you can cover it from a savings ac
 
 A cover moves money from a savings account to zero out the overspend. The cover is tagged to the specific week so that historical budget views remain accurate.
 
-The cover modal lets you enter a **partial amount** — useful when covering from multiple sources or accounts across separate transactions. A category can be covered multiple times; each cover reduces the current overspend by the chosen amount.
+The cover modal defaults to the first available savings account and the full overspent amount. You can enter a **partial amount** — useful when covering from multiple sources or accounts across separate transactions — or choose another account/category source. A category can be covered multiple times; each cover reduces the current overspend by the chosen amount.
 
 ## Sweep to Savings
 
@@ -90,7 +90,7 @@ Balance = Budgeted - Spent + Covers - Sweeps
 
 ## Roll Forward
 
-When a category has a positive balance at the end of a period, you can carry that balance into the next period using **Roll Forward**. On desktop, hover over a category row and click the **Roll Forward** button. On mobile, tap the category row to open the editor and tap **Roll Forward**.
+When a category has a non-zero balance at the end of a period, you can carry that balance into the next period using **Roll Forward**. Positive balances are added to the next period; intentional overspending is carried as a deduction from the next period. On desktop, hover over a category row and click the **Roll Forward** button. On mobile, tap the category row to open the editor and tap **Roll Forward**.
 
 The roll forward modal lets you enter a partial amount — you don't have to roll the entire balance. The rolled amount appears as a credit in the next period, effectively giving that category a head start.
 
@@ -155,5 +155,6 @@ On mobile, the Budget page is optimised for smaller screens:
 - **Week navigation** is anchored in a fixed bar above the bottom nav — tap the week label (e.g. "Week 15") to jump back to the current week; the current week is highlighted in green
 - **Swipe left or right** on the budget page to navigate between weeks
 - The **Spent** column (expense groups) and **Outstanding** column (debt groups) are hidden to maximise space for category names
+- Verbose covering and sweep relationship tags are hidden on mobile so balance amounts remain visible
 - **Long-press** a group row (hold for 1 second) to open the group editor; a quick tap collapses or expands the group
 - Category actions (Cover, Sweep, Roll Forward, Undo Roll) are accessible via the category editor — tap a category row to open it
