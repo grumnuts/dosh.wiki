@@ -70,7 +70,7 @@ Transfers are shown in grey in the transaction list.
 
 ## Editing & Deleting
 
-Click any transaction row to open the edit form. Changes take effect immediately and update the account balance and budget totals. If a transaction uses a hidden category, that category remains shown while editing but is not offered as a new category choice.
+Click any transaction row to open the edit form. Changes take effect immediately and update the account balance and budget totals. If a transaction uses an archived category, that category remains shown while editing but is not offered as a new category choice.
 
 Deleting a transaction reverses its effect on the account balance and any budget category it was assigned to.
 

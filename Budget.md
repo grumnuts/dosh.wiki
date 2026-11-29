@@ -62,11 +62,11 @@ The **Savings & Investments** section appears at the bottom of the budget page. 
 - **Savings accounts** — each savings account appears as a row showing its current balance and any budgeted contribution for the period
 - **Investment categories** — categories in an investment group (with a ticker) appear here, showing budgeted contribution, amount spent (i.e. invested), and remaining balance
 
-This section is read-only; to edit a category, click its name to open the category editor.
+This section is read-only; to edit a category, click it to open its details, then click **Edit**.
 
 ## Covers
 
-When a category goes overspent (balance < 0), you can cover it from a savings account using a **cover transfer**. Click the red balance to open the Cover modal. On mobile, tap the **Cover** button in the category editor.
+When a category goes overspent (balance < 0), you can cover it from a savings account or another category's leftover balance using a **cover transfer**. Click the red **Cover** button on the row. On mobile, tap the category to open its details and tap **Cover**.
 
 A cover moves money from a savings account to zero out the overspend. The cover is tagged to the specific week so that historical budget views remain accurate.
 
@@ -85,16 +85,56 @@ The sweep reduces the category balance by the swept amount, and both transaction
 
 **Balance formula:**
 ```
-Balance = Budgeted - Spent + Covers - Sweeps
+Balance = Budgeted - Spent + Covers - Sweeps + Rolled in - Rolled out
 ```
+
+Covers are net of any covers the category has given to other categories, and Sweeps are net of any sweeps the category has received. Rolled in and Rolled out are signed: rolled-forward overspending is negative, so it reduces the next period's balance and brings the source period back to zero.
+
+### Balance breakdown
+
+To see how a balance was calculated, hover over the **Balance** amount on desktop. The category details view (click or tap a category row) shows the same breakdown on every device. Each cover, sweep and rollover is listed on its own line, and the lines always add up to the balance shown:
+
+```
+Budgeted                    $740.00
+Spent                      -$676.82
+Covered by Car Maintenance   $20.00
+Rolled in from wk of 15 Nov -$258.19
+───────────────────────────────────
+Balance                    -$175.01
+```
+
+Possible lines are **Covered by …**, **Covering …**, **Swept to …**, **Swept from …**, **Rolled in from wk of …** and **Rolled forward**. In the details view, every one of these lines has a **×**. Clicking it marks the line for undo: it's struck through and the balance shows the result. Click **↺** to keep it. A **Save** button appears while anything is marked; it applies the undos (deleting both transactions of a cover or sweep from the ledger, including ones to or from savings accounts). Closing the view discards them.
+
+### Adjustment icons
+
+Category rows show a small icon for each kind of adjustment in the current period, instead of text tags.
+
+The icon shows which way the money moved, and the colour shows what kind of money it was: **green** for excess money, **red** for overspending.
+
+| Icon | Colour | Meaning |
+|---|---|---|
+| Cover (arrow in) | Red | Covered by another category or a savings account |
+| Sweep (arrow out) | Red | Covering another category's overspend |
+| Cover (arrow in) | Green | Received a sweep from another category |
+| Sweep (arrow out) | Green | Swept to another category or a savings account |
+| Rolled in (hooked arrow in) | Green | Positive balance rolled in from an earlier period |
+| Rolled in (hooked arrow in) | Red | Overspending rolled in from an earlier period |
+| Roll forward (circular arrow) | Green | This period's positive balance was rolled forward |
+| Roll forward (circular arrow) | Red | This period's overspending was rolled forward |
+
+Hover an icon (desktop) to see the amounts and the other categories or accounts involved, or open the category's details for the full breakdown.
+
+### Action buttons
+
+On desktop, action buttons appear on the right of each row; on mobile they're in the category's details view. **Cover** (red) appears when the category is overspent, **Sweep** (green) when it has money left over, and **Roll Forward** (blue, always rightmost) when the balance isn't zero and hasn't already been rolled forward.
 
 ## Roll Forward
 
-When a category has a non-zero balance at the end of a period, you can carry that balance into the next period using **Roll Forward**. Positive balances are added to the next period; intentional overspending is carried as a deduction from the next period. On desktop, hover over a category row and click the **Roll Forward** button. On mobile, tap the category row to open the editor and tap **Roll Forward**.
+When a category has a non-zero balance at the end of a period, you can carry that balance into the next period using **Roll Forward**. Positive balances are added to the next period; intentional overspending is carried as a deduction from the next period. On desktop, click the **Roll Forward** button on the row. On mobile, tap the category to open its details and tap **Roll Forward**.
 
 The roll forward modal lets you enter a partial amount — you don't have to roll the entire balance. The rolled amount appears as a credit in the next period, effectively giving that category a head start.
 
-To undo a roll forward, click the **Undo Roll** button (desktop) or tap **Undo Roll** in the category editor (mobile). You'll be asked to confirm before the roll is reversed.
+To undo a roll forward, open the category's details and click **×** next to *Rolled forward* (or next to *Rolled in from …* in the receiving period), then **Save**.
 
 ## Budget History
 
@@ -102,7 +142,7 @@ When you change a category's budgeted amount, the change takes effect from the c
 
 ## Category Settings
 
-Click a category name to open its edit modal:
+Click a category to open its details view, which shows the group, period, notes (if any), archived status and the balance breakdown. Click **Edit** to open the editor:
 
 - **Name**
 - **Amount** — dollars budgeted per period
@@ -111,7 +151,7 @@ Click a category name to open its edit modal:
 - **Notes** — optional memo shown in the modal
 - **Catch up** — see below
 - **Ticker** — for investment categories: the ticker symbol for the instrument (e.g. `VAS.AX`, `AAPL`); all transactions in this category automatically use this ticker
-- **Archive** — hides the category from the budget view (transactions are retained)
+- **Archive category** — removes the category from the budget page and from new transaction category choices; its history stays in reports. Use **Show archived** on the Budget page to see archived categories (marked *Archived*)
 
 ## Reordering
 
@@ -154,7 +194,7 @@ On mobile, the Budget page is optimised for smaller screens:
 - A **floating action button (FAB)** in the bottom-right corner expands to reveal speed dial options for adding a group, an income group, or a category (the group picker lists spending and income groups separately)
 - **Week navigation** is anchored in a fixed bar above the bottom nav — tap the week label (e.g. "Week 15") to jump back to the current week; the current week is highlighted in green
 - **Swipe left or right** on the budget page to navigate between weeks
-- The **Spent** column (expense groups) and **Outstanding** column (debt groups) are hidden to maximise space for category names
-- Verbose covering and sweep relationship tags are hidden on mobile so balance amounts remain visible
+- Expense groups show **Spent** and **Balance**; the **Weekly** column is hidden. The **Outstanding** column (debt groups) is also hidden, to maximise space for category names
+- Adjustment icons are shown on every device; tap a category to see its details, breakdown and undo options
 - **Long-press** a group row (hold for 1 second) to open the group editor; a quick tap collapses or expands the group
-- Category actions (Cover, Sweep, Roll Forward, Undo Roll) are accessible via the category editor — tap a category row to open it
+- Category actions (Cover, Sweep, Roll Forward) are in the category's details view — tap a category to open it

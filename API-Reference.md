@@ -103,7 +103,7 @@ Creates a reconciliation adjustment transaction.
 ### `GET /api/budget/week/:weekStart`
 Returns the full budget for a given week. `weekStart` is a date string (YYYY-MM-DD) for the Sunday that starts the week.
 
-**Response includes:** groups, categories with budgeted/spent/balance, covers, unallocated income.
+**Response includes:** groups, categories with budgeted/spent/balance and every balance adjustment (`covers`, `coversGiven`, `sweeps`, `sweepIns`, `rolledIn`, `rolledOut`, `rolledInFrom: [{ amount, sourceWeekStart }]`, and `adjustments: [{ kind, amount, counterpart, undoTransactionId }]` listing each cover/sweep with the other category or account), and unallocated income. `adjustments` replaces the former `coveringCategories` / `sweepingCategories` fields.
 
 ### `GET /api/budget/groups`
 Returns all budget groups.
