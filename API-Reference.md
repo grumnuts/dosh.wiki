@@ -226,10 +226,15 @@ Updates a rule group.
 ### `POST /api/rules`
 Creates a rule.
 
-**Body:** `{ group_id, name, condition_logic, is_enabled, conditions: [...], actions: [...] }`
+**Body:** `{ groupId, name, conditionLogic, isEnabled, conditions: [{ field, operator, value }], actions: [{ field, value }], force? }`
+
+- `conditionLogic`: `AND` | `OR`
+- Condition `field`: `date` | `account` | `payee` | `description` | `category` | `amount`; `operator`: `is` | `is_not` | `contains` | `starts_with` | `ends_with`
+- Action `field`: `date` | `account` | `payee` | `description` | `category` | `amount` | `type` (`type` only accepts `transfer`)
+- Returns **409** `{ error, conflictingRuleId }` if the rule conflicts with another enabled rule. Resend with `force: true` to save anyway.
 
 ### `PUT /api/rules/:id`
-Updates a rule.
+Updates a rule. Same body and 409 behaviour as create; the conflict check is skipped when conditions, logic and actions are unchanged.
 
 ### `DELETE /api/rules/:id`
 Deletes a rule and its conditions/actions.
@@ -237,7 +242,7 @@ Deletes a rule and its conditions/actions.
 ### `POST /api/rules/:id/run`
 Applies a single rule to all transactions.
 
-### `POST /api/rules/run-all`
+### `POST /api/rules/run`
 Applies all enabled rules to all transactions.
 
 ---

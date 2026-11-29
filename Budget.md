@@ -151,7 +151,7 @@ The catch-up toggle resets automatically when a new period starts — it only ap
 
 On mobile, the Budget page is optimised for smaller screens:
 
-- A **floating action button (FAB)** in the bottom-right corner expands to reveal speed dial options for adding a group or category
+- A **floating action button (FAB)** in the bottom-right corner expands to reveal speed dial options for adding a group, an income group, or a category (the group picker lists spending and income groups separately)
 - **Week navigation** is anchored in a fixed bar above the bottom nav — tap the week label (e.g. "Week 15") to jump back to the current week; the current week is highlighted in green
 - **Swipe left or right** on the budget page to navigate between weeks
 - The **Spent** column (expense groups) and **Outstanding** column (debt groups) are hidden to maximise space for category names

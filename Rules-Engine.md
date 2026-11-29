@@ -2,7 +2,7 @@
 
 The Rules Engine automatically sets transaction fields based on conditions you define. Rules run when:
 
-- A transaction is created manually (unless the transaction has **Ignore Rules** enabled)
+- A transaction is created or edited manually (unless the transaction has **Ignore Rules** enabled)
 - Transactions are imported via CSV (unless the transaction has **Ignore Rules** enabled)
 - You manually trigger a rule (or all rules) from the Rules page
 
@@ -21,14 +21,14 @@ Each Rule has:
 
 | Field | Available Operators |
 |-------|-------------------|
-| Payee | contains, equals, starts with, ends with |
-| Description | contains, equals, starts with, ends with |
-| Amount | equals, greater than, less than, between |
-| Account | equals |
-| Date | equals, before, after, between |
-| Category | equals |
+| Payee | is, is not, contains, starts with, ends with |
+| Description | is, is not, contains, starts with, ends with |
+| Date | is, is not, contains, starts with, ends with |
+| Amount | is, is not |
+| Account | is, is not |
+| Category | is, is not |
 
-Conditions are case-insensitive for text fields.
+Conditions are case-insensitive for text fields. Amount conditions compare the absolute value (e.g. `23.99` matches both a $23.99 debit and credit).
 
 ## Actions
 
@@ -40,6 +40,9 @@ Conditions are case-insensitive for text fields.
 | Amount | Override the transaction amount |
 | Account | Reassign to a different account |
 | Date | Override the date |
+| Transaction Type | Convert the transaction to a **Transfer** |
+
+Setting **Transaction Type → Transfer** turns a matching transaction into a transfer: its category, splits and investment details are cleared, so it no longer affects any budget category. This is useful for things like credit card repayments or movements between your own accounts that arrive via CSV import.
 
 The most common action is setting the **Category** — this is what makes rules useful for auto-categorisation during import.
 
@@ -71,12 +74,34 @@ This is useful after adding new rules — run them once to backfill existing tra
 
 ## Enabling / Disabling
 
-Each rule has an enable/disable toggle. Disabled rules are skipped during automatic processing but can still be run manually.
+Each rule has an enable/disable toggle. Disabled rules are skipped entirely — they don't run automatically, aren't included in **Run All Rules**, and are ignored when checking for conflicts.
 
 ## Rule Order
 
-Within a rule group, rules are applied in order. If multiple rules match a transaction, all of them fire — later rules may overwrite actions set by earlier ones.
+Rules run in rule group order, then in order within each group. If multiple rules match a transaction, all of them fire — later rules overwrite fields set by earlier ones.
+
+**More specific rules always win.** If one rule can only ever match a subset of what another rule matches, Dosh runs it after the general rule so its actions take priority — regardless of which group it's in or when it was created. For example:
+
+| Rule | Conditions | Action |
+|------|-----------|--------|
+| Rent | Description contains "Apple" | Category → Rent |
+| Apple Music | Description is "Apple" AND Amount is 23.99 | Category → Apple Music |
+
+An "Apple" transaction for $23.99 is categorised as **Apple Music**; any other transaction containing "Apple" is categorised as **Rent**.
 
 ## Conflict Detection
 
-Dosh warns you when two rules have overlapping conditions and conflicting actions (e.g. two rules that both match "Payee = Coles" but assign different categories). Resolve conflicts by refining conditions or disabling one of the rules.
+When you save a rule, Dosh checks it against your other enabled rules. A conflict is only flagged when all of these are true:
+
+- The two rules could match the same transaction
+- They set the **same field to different values** (two rules setting the same category don't conflict)
+- **Neither rule is a more specific version of the other** (see [Rule Order](#rule-order))
+
+Text conditions on the same field with unrelated values — e.g. Description contains "Coles" and Description contains "Direct Debit 600993" — are treated as matching different transactions and don't conflict.
+
+Conflicts that are still flagged are genuinely ambiguous, e.g. "Amount is 23.99 → Apple Music" alongside "Description contains Apple → Rent": a transaction for Apple at $23.99 matches both, and neither rule is more specific. You can:
+
+- **Refine** one rule so it's clearly more specific than the other (e.g. add "Description is Apple" to the Apple Music rule)
+- **Save anyway** — both rules are kept and the one that runs later wins
+
+The check only runs when a rule's conditions, condition logic or actions change, so renaming a rule, moving it to another group, or toggling it on/off is never blocked.
