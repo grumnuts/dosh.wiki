@@ -126,7 +126,7 @@ Hover an icon (desktop) to see the amounts and the other categories or accounts 
 
 ### Action buttons
 
-On desktop, action buttons appear on the right of each row; on mobile they're in the category's details view. **Cover** (red) appears when the category is overspent, **Sweep** (green) when it has money left over, and **Roll Forward** (blue, always rightmost) when the balance isn't zero and hasn't already been rolled forward.
+On desktop, action buttons appear on the right of each row; on mobile they're in the category's details view. **Cover** (red) appears when the category is overspent, **Sweep** (green) when it has money left over, and **Roll Forward** (blue, always rightmost) whenever the balance isn't zero, even if it has already been rolled forward this period.
 
 ## Roll Forward
 
@@ -134,7 +134,9 @@ When a category has a non-zero balance at the end of a period, you can carry tha
 
 The roll forward modal lets you enter a partial amount — you don't have to roll the entire balance. The rolled amount appears as a credit in the next period, effectively giving that category a head start.
 
-To undo a roll forward, open the category's details and click **×** next to *Rolled forward* (or next to *Rolled in from …* in the receiving period), then **Save**.
+You can roll forward more than once in the same period. If the balance changes after a roll forward (for example, more spending lands on an annual category), roll forward again and the new amount is added to the period's existing rollover. The breakdown shows a single *Rolled forward* line with the combined total.
+
+To undo a roll forward, open the category's details and click **×** next to *Rolled forward* (or next to *Rolled in from …* in the receiving period), then **Save**. Undo removes the combined total if you rolled forward more than once.
 
 ## Budget History
 
@@ -142,7 +144,7 @@ When you change a category's budgeted amount, the change takes effect from the c
 
 ## Category Settings
 
-Click a category to open its details view, which shows the group, period, notes (if any), archived status and the balance breakdown. Click **Edit** to open the editor:
+Click a category to open its details view, which shows the group, period, notes (if any), archived status, the balance breakdown, and the transactions counted in the category's current period (this week for weekly categories, this month for monthly, and so on). Split transactions show only the portion allocated to the category. Click **Edit** to open the editor:
 
 - **Name**
 - **Amount** — dollars budgeted per period

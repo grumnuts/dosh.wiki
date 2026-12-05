@@ -255,6 +255,9 @@ Returns distinct years that have transaction data.
 ### `GET /api/reports/spending?year=YYYY`
 Category spending totals by month.
 
+### `GET /api/reports/budget-start`
+Returns `{ month: "YYYY-MM" | null }`: the first month where budgeting was in full swing (spending in at least half as many categories as the busiest month). Used as the start of the Spending report's weekly average.
+
 ### `GET /api/reports/overspend?year=YYYY`
 Categories and months where spending exceeded budget.
 

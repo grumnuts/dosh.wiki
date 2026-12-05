@@ -15,7 +15,10 @@ A breakdown of spending by category across all months of the year, shown as a ta
 - Rows = budget categories
 - Columns = months (Jan–Dec)
 - Each cell = total spent in that category for that month
-- **Avg/wk** = the category's year total divided by the current week number for the current year; completed past years use 52 weeks
+- **Avg/wk** = the category's spending divided by the actual weeks covered (days ÷ 7), up to today for the current year or 31 December for past years
+  - In the year your budget started, the average counts from the first month in full swing: the first month with spending in at least half as many categories as your busiest month. Earlier months, such as a few transactions entered retrospectively, are left out of the average but still shown in the monthly columns. Years before that show **—**
+  - Later years use the full year
+  - Hover over the **Avg/wk** header to see which month the average starts from
 
 Use this to spot categories where spending is trending up or identify months with unusually high costs.
 
