@@ -17,7 +17,7 @@ Plots the combined balance of all open accounts plus the market value of your in
 
 Shows each asset as a percentage of total assets (**% of Assets**). Investment holdings are listed individually by ticker.
 
-Assets are listed alphabetically. Percentages are distributed using the largest-remainder method so they always sum to exactly 100%.
+Assets are listed by their share of the portfolio, highest first. Percentages are distributed using the largest-remainder method so they always sum to exactly 100%.
 
 **Excluding assets** — hover a row to reveal an **Exclude** button. Clicking it removes that asset from the breakdown and recalculates percentages across the remaining assets. Exclusions are saved in your browser and persist across sessions.
 

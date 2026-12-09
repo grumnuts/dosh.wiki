@@ -56,21 +56,21 @@ Sessions last 90 days.
 
 ### Passwords
 
-Admins can change any user's password (including their own) with **Change Password** in the Users list. Changing a password signs that user out of all sessions.
+Admins can change any user's password (including their own) with **Change Password** in the Users list. Changing your own password asks for your current password first. Changing a password signs that user out of all sessions.
 
 If a user is **locked out** and cannot log in, use the CLI reset script to reset their password directly against the database:
 
 **Development:**
 ```bash
-cd backend && npm run reset-password -- <username> <newpassword>
+cd backend && npm run reset-password -- <username>
 ```
 
 **Docker (production):**
 ```bash
-docker exec -it dosh node --experimental-sqlite /app/backend/dist/scripts/resetPassword.js <username> <newpassword>
+docker exec -it dosh node --experimental-sqlite /app/backend/dist/scripts/resetPassword.js <username>
 ```
 
-The new password must be at least 8 characters. The script invalidates all existing sessions for the user, forcing a fresh login.
+The script prompts for the new password without echoing it, so it doesn't end up in your shell history or process list (`-it` is needed for the prompt). The new password must be at least 8 characters. The script invalidates all existing sessions for the user, forcing a fresh login.
 
 ## Read-only API
 
@@ -78,7 +78,7 @@ The **Read-only API** section (visible to admins only) lets you generate a stati
 
 ### Generating a Token
 
-Click **Generate Token**. A 64-character hex token is generated in your browser and saved immediately. It is shown masked by default — click **Reveal** to see the full value, and **Copy** to copy it to your clipboard.
+Click **Generate Token**. A 64-character hex token is generated in your browser and saved immediately. Only tokens in this format are accepted. It is shown masked by default — click **Reveal** to see the full value, and **Copy** to copy it to your clipboard.
 
 Click **Regenerate Token** at any time to invalidate the old token and issue a new one.
 

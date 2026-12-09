@@ -47,7 +47,7 @@ Creates a new user. Returns `201 { id, username, role }`, or `409` if the userna
 ### `PUT /api/users/:id/password`
 Sets a user's password (at least 8 characters). All existing sessions for that user are invalidated.
 
-**Body:** `{ password }`
+**Body:** `{ password, currentPassword? }` — `currentPassword` is required when changing your own password.
 
 ### `PUT /api/users/:id/role`
 Changes a user's role. Sessions for the target user are invalidated if the role is changed to `readonly`. Returns `400` when demoting the last remaining admin.
@@ -136,7 +136,7 @@ Returns the full budget for a given week.
 **Query params:** `showHidden=true` to include archived categories.
 
 **Response:**
-- `groups` — spending groups, each with `categories: [{ id, name, period, budgetedAmount, weeklyEquivalent, spent, covers, coversGiven, sweeps, sweepIns, rolledIn, rolledInFrom: [{ id, amount, sourceWeekStart }], rolledOut, rolloverIdOut, balance, isOverspent, notes, sortOrder, catchUp, isInvestment, periodStart, periodEnd, adjustments }]`. `adjustments` lists each cover and sweep: `[{ kind, amount, counterpart, undoTransactionId }]` with `kind` `covered` | `covering` | `sweptOut` | `sweptIn`.
+- `groups` — spending groups, each with `categories: [{ id, name, period, budgetedAmount, weeklyEquivalent, spent, covers, coversGiven, sweeps, sweepIns, transfers, rolledIn, rolledInFrom: [{ id, amount, sourceWeekStart }], rolledOut, rolloverIdOut, balance, isOverspent, notes, sortOrder, catchUp, isInvestment, periodStart, periodEnd, adjustments }]`. `transfers` is the net of categorised transfers in the period. `adjustments` lists each cover, sweep and categorised transfer: `[{ kind, amount, counterpart, undoTransactionId }]` with `kind` `covered` | `covering` | `sweptOut` | `sweptIn` | `transferIn` | `transferOut`.
 - `incomeGroups` — income categories with `received`
 - `debtGroups` — debt categories with `spent` (paid), `balance`, `linkedAccountId`, `linkedAccountBalance`
 - `savingsGroups` — savings categories with `contributed`, `balance`, `linkedAccountId`, `linkedAccountBalance`
@@ -243,14 +243,14 @@ Undoes a rollover (`rolloverIdOut` or a `rolledInFrom[].id` from the budget resp
 ## Transactions
 
 ### `GET /api/transactions`
-Returns `{ total, items }`, newest first. Each item includes the account and category names, `type`, transfer pair details, investment fields, `receipt_count`, `running_balance` (the account's balance after that transaction) and `splits: [{ id, category_id, category_name, amount, note }]`.
+Returns `{ total, items }`, newest first. Each item includes the account and category names, `type`, transfer pair details, investment fields, `receipt_count` and `splits: [{ id, category_id, category_name, amount, note }]`.
 
 **Query params:**
 - `startDate`, `endDate`
 - `accountId`, `categoryId` (also matches split lines), `payee`
 - `noPayee=true`, `uncategorised=true`, `hasReceipts=true`, `duplicates=true`
 - `search` — matches payee, description, account and category names, and amounts
-- `limit` (default `100`, max `500`), `offset`
+- `limit` (default `100`, clamped to 1–500), `offset`
 
 ### `GET /api/transactions/payees`
 Returns the distinct payee names used on transactions, sorted.
@@ -281,12 +281,12 @@ Creates a transaction. Rules are applied unless `ignoreRules` is `true` or `spli
 
 - `amount` is signed: negative for money out, positive for money in
 - `type`: `transaction` (default) | `transfer` | `starting_balance`
-- Transfers: set `transferToAccountId` to create both legs
+- Transfers: set `transferToAccountId` to create both legs. `payee` is ignored; each leg's payee is set to the other account's name. Optionally set `categoryId` (an expense category) and `transferCategoryLeg` (`from` | `to`, default `to`) to categorise one leg
 - `splits` needs at least two lines; the parent `categoryId` is ignored
 - Investment fields: `investmentTicker`, `investmentQuantity` (negative for sells), `investmentTradeValueCents`, `investmentFeeCents`
 
 ### `PUT /api/transactions/:id`
-Updates a transaction. Same body as create. Changing `type` to `transfer` retypes this transaction only; changing a transfer to `transaction` deletes its paired leg. Cover transactions only accept changes to `date` (both legs) and `accountId`.
+Updates a transaction. Same body as create. For a paired transfer, `transferToAccountId` moves the other leg, and both legs' payees are reset to each other's account names. Changing `type` to `transfer` retypes this transaction only; changing a transfer to `transaction` deletes its paired leg. Cover transactions only accept changes to `date` (both legs) and `accountId`.
 
 ### `DELETE /api/transactions/:id`
 Deletes a transaction. Transfers, covers and sweeps delete both legs.

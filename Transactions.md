@@ -10,10 +10,10 @@ Go to **Ledger** and click **+ Add** in the Transactions header. On mobile, tap 
 | **Type** | **Debit** (money out), **Credit** (money in, e.g. income or a refund), **Transfer**, or **Starting Balance** (new transactions only) |
 | **Account** | The account the transaction belongs to |
 | **Transfer To** | Transfers only: the account receiving the money |
-| **Payee** | Who you paid or received from. Autocompletes from previous payees. |
+| **Payee** | Who you paid or received from. Autocompletes from previous payees. Not shown for transfers — see [Transfers](#transfers) |
 | **Description** | Optional additional note |
 | **Amount ($)** | Always entered as a positive number — the type decides the direction |
-| **Category (optional)** | The budget category this transaction affects. The list shows each category's current balance. Click **Split** to split it across categories |
+| **Category (optional)** | The budget category this transaction affects. The list shows each category's current balance. Click **Split** to split it across categories. For transfers, only expense categories can be chosen — see [Categorised transfers](#categorised-transfers) |
 | **Ignore rules** | When enabled, automatic rules are not applied to this transaction on save |
 
 Saving the transaction updates the account balance and the budget category's spent total immediately. A credit to an expense category (e.g. a refund) reduces that category's spent amount.
@@ -47,7 +47,7 @@ Each transaction has an **Ignore Rules** toggle. When turned on, the rules engin
 | `sweep` | A sweep of unspent budget — created from the Budget page |
 | `starting_balance` | An account's opening balance, created when you set a starting balance |
 
-Transfers and starting balance transactions do **not** affect budget categories.
+Starting balance transactions do **not** affect budget categories. Transfers only do when they're [categorised](#categorised-transfers).
 
 ## Split Transactions
 
@@ -63,14 +63,26 @@ Each split counts towards its own category's spent total. Click **Remove split**
 
 ## Transfers
 
-A transfer moves money between two accounts without affecting the budget. Choose **Transfer** as the type, pick the **Account** the money leaves and the **Transfer To** account. When you create a transfer:
+A transfer moves money between two accounts. Choose **Transfer** as the type, pick the **Account** the money leaves and the **Transfer To** account. When you create a transfer:
 
 - A debit is created on the source account
 - A matching credit is created on the destination account
-- Both are linked as a transfer pair — editing the date, payee, description or amount updates both legs, and deleting one deletes both
-- Neither affects any budget category
+- Each leg's payee is set automatically to the account on the other side: the debit is named after the account the money went to, and the credit after the account it came from. There's no Payee field for transfers
+- Both are linked as a transfer pair — editing the date, description or amount updates both legs (and their payees, if you change an account), and deleting one deletes both
+- Neither affects any budget category, unless you categorise it
 
-You can also change an existing transaction's type to **Transfer** when editing it — for example, an imported credit card repayment. This retypes that transaction only (its category is cleared) and doesn't create a matching leg. Changing a transfer back to Debit or Credit removes its paired leg.
+### Categorised transfers
+
+A transfer can be tagged with an **expense category** so it counts towards that category's balance. This is useful when spending is funded from savings — for example, a holiday paid for on your everyday card and topped up from a holiday savings account, before or after the spending happens.
+
+- Pick the **Category** on the transfer, then choose whether it applies to the **From account** or the **To account** leg. Only that leg is categorised
+- Money transferred **in** on the categorised leg adds to the category's balance; money transferred **out** takes from it
+- The transfer counts in the period its date falls in, by the category's own period
+- Categorised transfers aren't counted as spending, so they don't appear in spending reports. They're listed in the category's [balance breakdown](Budget#balance-breakdown) and details view as **Transfer from …** or **Transfer to …**
+
+Example: a $70 holiday purchase on your everyday account is categorised to an annual *Holiday* category with $0 budgeted, so it's $70 overspent. Transferring $70 from your holiday savings account to the everyday account, categorised to *Holiday* on the To leg, brings the balance back to $0.00.
+
+You can also change an existing transaction's type to **Transfer** when editing it — for example, an imported credit card repayment. This retypes that transaction only (its category is cleared) and doesn't create a matching leg. Changing a transfer back to Debit or Credit removes its paired leg. A single-leg transfer like this keeps its own payee, and the Payee field stays available when editing it.
 
 Transfers, covers and sweeps are shown in grey in the transaction list.
 
@@ -120,6 +132,3 @@ On **mobile**, the filter icon opens a modal with all filter fields. On **deskto
 
 A badge in the transactions header shows the count of transactions that have no category assigned. Click it to filter to uncategorised transactions and assign them. The filter clears itself once the last one is categorised.
 
-## Running Balance
-
-On desktop, the **Balance** toggle in the Transactions header adds a running balance column. It shows each account's balance after that transaction, so it stays correct with any filter applied. The setting is remembered.

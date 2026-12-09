@@ -32,7 +32,7 @@ For example, a monthly "Groceries" category set to $600 shows cumulative spendin
 | **Spent** | Transactions assigned to this category within the current period, net of refunds/credits. Split transactions count only the portion allocated to the category |
 | **Balance** | What's left — see the [balance formula](#sweep) below |
 
-Balances are green when money is left, grey at exactly $0.00, orange when less than 20% of the budgeted amount remains, and red when overspent.
+Balances are green when money is left, grey at exactly $0.00, orange when less than 20% of the budgeted amount remains, and red when overspent. **Spent** is red only when the category is actually overspent — spending above the budgeted amount that's been covered, rolled in or funded by a categorised transfer stays grey.
 
 ## Groups
 
@@ -87,10 +87,10 @@ The sweep reduces the category balance by the swept amount. Sweeps to an account
 
 **Balance formula:**
 ```
-Balance = Budgeted - Spent + Covers - Sweeps + Rolled in - Rolled out
+Balance = Budgeted - Spent + Covers - Sweeps + Transfers + Rolled in - Rolled out
 ```
 
-Covers are net of any covers the category has given to other categories, and Sweeps are net of any sweeps the category has received. Rolled in and Rolled out are signed: rolled-forward overspending is negative, so it reduces the next period's balance and brings the source period back to zero.
+Covers are net of any covers the category has given to other categories, and Sweeps are net of any sweeps the category has received. Transfers are [categorised transfers](Transactions#categorised-transfers): money in adds, money out subtracts. Rolled in and Rolled out are signed: rolled-forward overspending is negative, so it reduces the next period's balance and brings the source period back to zero.
 
 ### Balance breakdown
 
@@ -105,7 +105,7 @@ Rolled in from wk of 15 Nov -$258.19
 Balance                    -$175.01
 ```
 
-Possible lines are **Covered by …**, **Covering …**, **Swept to …**, **Swept from …**, **Rolled in from wk of …** and **Rolled forward**. In the details view, every one of these lines has a **×**. Clicking it marks the line for undo: it's struck through and the balance shows the result. Click **↺** to keep it. A **Save** button appears while anything is marked; it applies the undos (deleting both transactions of a cover or sweep from the ledger, including ones to or from savings accounts). Closing the view discards them.
+Possible lines are **Covered by …**, **Covering …**, **Swept to …**, **Swept from …**, **Transfer from …**, **Transfer to …**, **Rolled in from wk of …** and **Rolled forward**. In the details view, every cover, sweep and rollover line has a **×**; to remove a categorised transfer, edit or delete it in the Ledger. Clicking it marks the line for undo: it's struck through and the balance shows the result. Click **↺** to keep it. A **Save** button appears while anything is marked; it applies the undos (deleting both transactions of a cover or sweep from the ledger, including ones to or from savings accounts). Closing the view discards them.
 
 ### Adjustment icons
 
