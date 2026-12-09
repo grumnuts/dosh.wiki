@@ -3,8 +3,10 @@
 The Rules Engine automatically sets transaction fields based on conditions you define. Rules run when:
 
 - A transaction is created or edited manually (unless the transaction has **Ignore Rules** enabled)
-- Transactions are imported via CSV (unless the transaction has **Ignore Rules** enabled)
+- Transactions are imported via CSV
 - You manually trigger a rule (or all rules) from the Rules page
+
+Rules only apply to regular income/expense transactions — not to transfers, covers, sweeps or starting balances. They're also skipped when saving a split transaction.
 
 > **Note:** If a transaction has the **Ignore Rules** toggle enabled, the rules engine skips it entirely — even if conditions match. This can be set per-transaction from the transaction form, or applied to multiple transactions at once via [Bulk Edit](Transactions#bulk-edit).
 
@@ -28,7 +30,7 @@ Each Rule has:
 | Account | is, is not |
 | Category | is, is not |
 
-Conditions are case-insensitive for text fields. Amount conditions compare the absolute value (e.g. `23.99` matches both a $23.99 debit and credit).
+Conditions are case-insensitive for text fields. Date conditions match against the date as `YYYY-MM-DD` text (e.g. *Date starts with 2026-03*). Amount conditions compare the absolute value (e.g. `23.99` matches both a $23.99 debit and credit).
 
 ## Actions
 
@@ -50,14 +52,14 @@ Rule actions **always override** existing field values. If a transaction already
 
 ## Condition Logic
 
-- **AND** — All conditions must be true for the rule to fire. Use this for precise matching (e.g. payee = "Woolworths" AND amount > $50).
+- **AND** — All conditions must be true for the rule to fire. Use this for precise matching (e.g. payee is "Netflix" AND amount is 22.99).
 - **OR** — Any condition being true triggers the rule. Use this to consolidate variations (e.g. payee contains "Coles" OR payee contains "Woolworths" → Groceries).
 
 ## Creating a Rule
 
-1. Go to **Rules** in the sidebar
-2. Create a Rule Group if needed, or select an existing one
-3. Click **+ Rule** inside the group
+1. Go to **Rules** in the sidebar (on mobile, **More → Rules**)
+2. Click **Add group** at the bottom of the page if you need a new Rule Group
+3. Click **Add rule** inside the group
 4. Give the rule a name (e.g. "Woolworths → Groceries")
 5. Add one or more conditions
 6. Choose AND or OR logic
@@ -66,15 +68,17 @@ Rule actions **always override** existing field values. If a transaction already
 
 ## Running Rules
 
-**On a single rule:** Click the run button next to a rule to apply it to all existing transactions.
+**On a single rule:** Click **Run** next to an enabled rule to apply it to all existing transactions.
 
-**All rules at once:** Click **Run All Rules** to apply every enabled rule to your entire transaction history.
+**All rules at once:** Click **Run all rules** to apply every enabled rule to your entire transaction history.
 
-This is useful after adding new rules — run them once to backfill existing transactions.
+Existing transactions with **Ignore Rules** enabled are skipped. Dosh shows how many transactions were updated. This is useful after adding new rules — run them once to backfill existing transactions.
+
+Click a group's name to rename it or **Delete group**. Deleting a group deletes all of its rules.
 
 ## Enabling / Disabling
 
-Each rule has an enable/disable toggle. Disabled rules are skipped entirely — they don't run automatically, aren't included in **Run All Rules**, and are ignored when checking for conflicts.
+Each rule has an enable/disable toggle. Disabled rules are skipped entirely — they don't run automatically, aren't included in **Run all rules**, and are ignored when checking for conflicts.
 
 ## Rule Order
 

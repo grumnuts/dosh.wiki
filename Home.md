@@ -1,21 +1,21 @@
 # Dosh
 
-**Dosh** is a self-hosted, zero-based envelope budgeting app. It runs as a single Docker container with a SQLite database and supports multiple users, weekly (Sunday–Saturday) budget periods, and a full transaction management workflow.
+**Dosh** is a self-hosted, zero-based envelope budgeting app. It runs as a single Docker container with a SQLite database and supports multiple users (admin and read-only), weekly budget periods (Sunday–Saturday or Monday–Sunday), and a full transaction management workflow.
 
 ## Pages
 
 | Page | Description |
 |------|-------------|
 | [Installation](Installation) | Docker setup, environment variables, docker-compose example |
-| [Getting Started](Getting-Started) | First run, setup wizard, adding accounts and budget categories |
-| [Budget](Budget) | Budget periods, categories, groups, covers, and balance logic |
-| [Transactions](Transactions) | Adding transactions, splits, transfers, and covers |
-| [Accounts](Accounts) | Account types, starting balances, reconciliation |
+| [Getting Started](Getting-Started) | First run, setup wizard, adding accounts, budget categories and transactions |
+| [Budget](Budget) | Budget periods, categories, groups, covers, sweeps, roll forwards, and balance logic |
+| [Transactions](Transactions) | Adding transactions, splits, transfers, investments, receipts, bulk edit and filters |
+| [Accounts](Accounts) | Account types, starting balances, reconciliation, goals, closing accounts |
 | [CSV Import](CSV-Import) | Column mapping, duplicate detection, rules on import |
-| [Rules Engine](Rules-Engine) | Conditions, actions, AND/OR logic, running rules |
-| [Reports](Reports) | Cashflow, Spending, Overspend, Income by Category, Payees, Goals, Net Worth, Portfolio Breakdown, Investment Portfolio |
-| [Settings](Settings) | User management, system settings (week start day, dynamic calculations), audit log |
-| [API Reference](API-Reference) | All REST API endpoints |
+| [Rules Engine](Rules-Engine) | Conditions, actions, AND/OR logic, rule order and conflicts, running rules |
+| [Reports](Reports) | Portfolio (Net Worth, Portfolio Breakdown, Account Balances, Goals, Investments) and Cashflow (Spending, Overspend, Income, In vs Out, Payees) |
+| [Settings](Settings) | Week start day, date format, users and roles, audit log, read-only API token |
+| [API Reference](API-Reference) | All REST API endpoints, including the read-only API |
 | [Contributing](Contributing) | Dev setup, code standards, git workflow |
 
 ## Quick Start

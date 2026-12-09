@@ -38,19 +38,19 @@ Then open **http://localhost:3000**.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SECRET_KEY` | — | **Required.** Used to sign session cookies. Use a long, random string. |
-| `TZ` | System default | Timezone for week boundaries and transaction dates. E.g. `Australia/Sydney`, `America/New_York`, `Europe/London`. |
+| `SECRET_KEY` | — | **Required.** Used to sign session cookies. Use a long, random string. The container refuses to start without it. |
+| `TZ` | `UTC` | Timezone used to work out "today" for week boundaries and default transaction dates. E.g. `Australia/Sydney`, `America/New_York`, `Europe/London`. |
 | `PORT` | `3000` | Port the server listens on inside the container. |
 | `HOST` | `0.0.0.0` | Interface the server binds to. |
-| `DB_PATH` | `/data/dosh.db` | Path to the SQLite database file. |
+| `DB_PATH` | `/data/dosh.db` | Path to the SQLite database file. Keep it on the `/data` volume so it persists. |
 | `LOG_LEVEL` | `info` | Fastify log level: `fatal`, `error`, `warn`, `info`, `debug`, `trace`. |
 
-> **Important:** Set `TZ` to your local timezone. Week boundaries (Sunday–Saturday) and monthly/quarterly period calculations depend on it.
+> **Important:** Set `TZ` to your local timezone. Without it the container runs in UTC, so "today" (and therefore the current week and period) can be a day out.
 
 ## Generating a SECRET_KEY
 
 ```bash
-openssl rand -hex 32
+openssl rand -base64 48
 ```
 
 ## Updating
@@ -64,13 +64,27 @@ docker compose up -d
 
 Database migrations run automatically on startup — no manual steps needed.
 
+## Health Check
+
+`GET /api/setup/status` needs no login and returns `200` once the server is up, so it works as a container health check:
+
+```yaml
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/setup/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+```
+
 ## Backups
 
-The database is a single file. Back it up by copying it from the volume:
+All data — including receipt attachments — lives in the SQLite database on the volume. The database runs in WAL mode, so recent changes may still be in the `dosh.db-wal` file next to it. Stop the container before copying so everything is written to `dosh.db`:
 
 ```bash
+docker compose stop dosh
 docker run --rm -v dosh_data:/data -v $(pwd):/backup alpine \
   cp /data/dosh.db /backup/dosh-backup.db
+docker compose start dosh
 ```
 
 Or, if you know the volume path on your host:
@@ -78,6 +92,8 @@ Or, if you know the volume path on your host:
 ```bash
 cp /var/lib/docker/volumes/dosh_data/_data/dosh.db ./dosh-backup.db
 ```
+
+If you copy while the container is running, copy `dosh.db-wal` and `dosh.db-shm` as well.
 
 ## Reverse Proxy
 
@@ -89,4 +105,4 @@ dosh.example.com {
 }
 ```
 
-Ensure your proxy forwards the `X-Forwarded-For` header if you want accurate IP logging.
+Ensure your proxy forwards the `X-Forwarded-For` header if you want accurate IP logging. Session cookies are marked `Secure` when the request arrives over HTTPS, so also forward `X-Forwarded-Proto` when TLS terminates at the proxy.

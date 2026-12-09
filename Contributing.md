@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22.13+ (Dosh uses the built-in `node:sqlite` module; the Docker image uses Node 22)
 - npm
 
 ## Running Locally
@@ -15,7 +15,7 @@ cd backend && npm install && npm run dev
 cd frontend && npm install && npm run dev
 ```
 
-Open **http://localhost:5173** in your browser.
+Open **http://localhost:5173** in your browser. In development the database is created at `backend/data/dosh.db` (override with `DB_PATH`) and a development `SECRET_KEY` is used if none is set.
 
 ## Project Structure
 
@@ -23,8 +23,9 @@ Open **http://localhost:5173** in your browser.
 backend/src/
   db/           # Schema, migrations, DB client
   routes/       # One file per resource (auth, budget, transactions, ...)
-  services/     # Business logic (budget calculations, CSV import, rules)
-  middleware/   # Session authentication
+  services/     # Business logic (budget, import, investments, rules)
+  middleware/   # Session authentication and read-only role enforcement
+  scripts/      # CLI tools (resetPassword)
   utils/        # audit, dates, money
 
 frontend/src/
@@ -32,10 +33,12 @@ frontend/src/
   components/
     ui/         # Shared primitives (Button, Input, Modal, ...)
     layout/     # Sidebar, BottomNav, Layout
-    budget/     # BudgetTable, CategoryModal, GroupModal, CoverModal
-    transactions/ # TransactionForm, ImportWizard, BulkEditModal
+    budget/     # BudgetTable, CategoryModal, CategoryDetailsModal, BalanceBreakdown,
+                # GroupModal, CoverModal, SweepModal, RollForwardModal
+    transactions/ # TransactionForm, ImportWizard, BulkEditModal, ReceiptsSection
+    rules/      # RuleModal
     reports/    # Report components
-  hooks/        # useAuth, useWeek, useLocalStorageBool, useResizableCols
+  hooks/        # useAuth, useWeek, useLocalStorageBool, useResizableCols, useLongPress, useSwipe
   pages/        # One file per route
 ```
 
@@ -58,6 +61,7 @@ No `any` types. Use `unknown` and narrow instead.
 
 **Backend patterns:**
 - Routes go in `src/routes/`, business logic in `src/services/`, helpers in `src/utils/`
+- Use `getDb()` from `src/db/client.ts` — never instantiate the database directly
 - Log all mutations with `logAudit()` from `src/utils/audit.ts`
 - Always call `recordBudgetChange()` when a category's budgeted amount changes
 
@@ -92,7 +96,7 @@ No `any` types. Use `unknown` and narrow instead.
 
 ## Database Migrations
 
-Add new migration files in `backend/src/db/migrations/` with sequential numbering (e.g. `013_add_foo.sql`). Migrations run automatically on startup in order. They are applied once and tracked — do not modify existing migration files.
+Add new migration files in `backend/src/db/migrations/` with sequential numbering (e.g. `033_add_foo.sql`). Migrations run automatically on startup in order. They are applied once and tracked — do not modify existing migration files.
 
 ## No Over-Engineering
 
